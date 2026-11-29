@@ -33,7 +33,8 @@ var level: Dictionary = {
 	1: "res://game/rooms/maps/RoP/RoP_1.tscn",
 	2: "res://game/rooms/maps/RoP/RoP_2.tscn",
 	3: "res://game/rooms/maps/RoP/RoP_3.tscn",
-	4: "res://game/rooms/maps/RoP/RoP_4.tscn"
+	4: "res://game/rooms/maps/RoP/RoP_4.tscn",
+	5: "res://game/rooms/maps/MTR/MTR_4.tscn"
 }
 
 var game_settings: Dictionary = {

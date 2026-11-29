@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://c1i8srqcd1ee8" path="res://assets/level/planetFnaf.png" id="9_pphhc"]
 [ext_resource type="Texture2D" uid="uid://5tq8i4luthta" path="res://assets/level/planetParkour.png" id="10_rlm5u"]
 [ext_resource type="PackedScene" uid="uid://c838femeic6pl" path="res://UI/planet/planet_card.tscn" id="11_gjw7v"]
+[ext_resource type="Texture2D" uid="uid://redant7c1v8q" path="res://assets/icon/planet/planet5.png" id="14_rlm5u"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_do17e"]
 bg_color = Color(0, 0, 0, 0.5882353)
@@ -189,6 +190,27 @@ nameLevel = "1-4: mines"
 img = ExtResource("7_jwuu8")
 level = 4
 
+[node name="MTR" type="HBoxContainer" parent="Panel" unique_id=159278429]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -412.5
+offset_top = -100.0
+offset_right = 412.5
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 275
+
+[node name="planet_panel" parent="Panel/MTR" unique_id=1698922412 instance=ExtResource("5_jwuu8")]
+layout_mode = 2
+nameLevel = "2-1: Boss"
+level = 5
+
 [node name="ScrollContainer" type="ScrollContainer" parent="Panel" unique_id=1952433335]
 layout_mode = 1
 anchors_preset = 8
@@ -237,6 +259,15 @@ img = ExtResource("2_gxkjw")
 Gnode = NodePath("../../../../..")
 planet_node = NodePath("../../../../RoP")
 max_level = 4
+
+[node name="PlanetCard4" parent="Panel/ScrollContainer/VBoxContainer/GridContainer" unique_id=897229681 node_paths=PackedStringArray("Gnode", "planet_node") instance=ExtResource("11_gjw7v")]
+layout_mode = 2
+text = "MTR"
+img = ExtResource("14_rlm5u")
+Gnode = NodePath("../../../../..")
+planet_node = NodePath("../../../../MTR")
+min_level = 5
+max_level = 8
 
 [node name="PlanetCard3" parent="Panel/ScrollContainer/VBoxContainer/GridContainer" unique_id=588972810 node_paths=PackedStringArray("Gnode", "planet_node") instance=ExtResource("11_gjw7v")]
 layout_mode = 2
