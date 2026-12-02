@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dukni03dmr573"]
 
 [ext_resource type="Material" uid="uid://ced3fp744ebje" path="res://assets/material/sercilist.tres" id="1_ho1y6"]
-[ext_resource type="Texture2D" uid="uid://dr8vo2f4e1xq8" path="res://assets/textures/lighthouselight.png" id="1_ywsww"]
+[ext_resource type="Texture2D" uid="uid://bt7mf0vv2tjf0" path="res://assets/textures/white_radial_gradient.png" id="2_drv3x"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_ywsww"]
 height = 2.15
@@ -56,7 +56,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.25, 0.5),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0.2, 0.2, 0.2), Vector3(0, 0, 0)]
+"values": [Vector3(0, 0, 0), Vector3(0.5, 0.5, 0.5), Vector3(0, 0, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_o7wb8"]
@@ -70,6 +70,7 @@ collision_layer = 4
 collision_mask = 3
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1496638069]
+visible = false
 collision_layer = 4
 collision_mask = 3
 
@@ -79,6 +80,7 @@ shape = SubResource("CylinderShape3D_ywsww")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1827699606]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.827301, 0)
+visible = false
 shape = SubResource("CylinderShape3D_ywsww")
 
 [node name="Node3D" type="Node3D" parent="." unique_id=943808342]
@@ -99,8 +101,9 @@ skeleton = NodePath("../..")
 
 [node name="Sprite3D" type="Sprite3D" parent="Node3D/MeshInstance3D3" unique_id=145581115]
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+modulate = Color(1, 0, 0, 1)
 billboard = 1
-texture = ExtResource("1_ywsww")
+texture = ExtResource("2_drv3x")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=133065993]
 libraries/ = SubResource("AnimationLibrary_o7wb8")

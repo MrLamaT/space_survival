@@ -13,7 +13,9 @@
 [ext_resource type="Texture2D" uid="uid://c1i8srqcd1ee8" path="res://assets/level/planetFnaf.png" id="9_pphhc"]
 [ext_resource type="Texture2D" uid="uid://5tq8i4luthta" path="res://assets/level/planetParkour.png" id="10_rlm5u"]
 [ext_resource type="PackedScene" uid="uid://c838femeic6pl" path="res://UI/planet/planet_card.tscn" id="11_gjw7v"]
-[ext_resource type="Texture2D" uid="uid://redant7c1v8q" path="res://assets/icon/planet/planet5.png" id="14_rlm5u"]
+[ext_resource type="Texture2D" uid="uid://0u5g6wnv53p5" path="res://assets/level/planet1_4.png" id="13_dhkvh"]
+[ext_resource type="Texture2D" uid="uid://dhs4y645xhnmb" path="res://assets/level/planet11_4.png" id="14_a2g8f"]
+[ext_resource type="Texture2D" uid="uid://biyiw76x1n45a" path="res://assets/icon/planet/planet11.png" id="14_rlm5u"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_do17e"]
 bg_color = Color(0, 0, 0, 0.5882353)
@@ -187,7 +189,7 @@ level = 3
 [node name="planet_panel4" parent="Panel/RoP" unique_id=1875316189 instance=ExtResource("5_jwuu8")]
 layout_mode = 2
 nameLevel = "1-4: mines"
-img = ExtResource("7_jwuu8")
+img = ExtResource("13_dhkvh")
 level = 4
 
 [node name="MTR" type="HBoxContainer" parent="Panel" unique_id=159278429]
@@ -209,6 +211,7 @@ theme_override_constants/separation = 275
 [node name="planet_panel" parent="Panel/MTR" unique_id=1698922412 instance=ExtResource("5_jwuu8")]
 layout_mode = 2
 nameLevel = "2-1: Boss"
+img = ExtResource("14_a2g8f")
 level = 5
 
 [node name="ScrollContainer" type="ScrollContainer" parent="Panel" unique_id=1952433335]

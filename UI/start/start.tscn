@@ -31,8 +31,8 @@ const ENGLISH := {
 	\"Транзитный блок 06, сектор «Кромка»\": \"Transit Block 06, Rim Sector\",
 
 	\"Задача\": \"Objective\",
-	\"Проникнуть через портал, нейтрализовать все цели, утратившие контроль, добраться до точки активации и инициировать подрыв объекта.\": \"Enter through the portal, neutralize all targets no longer under Citadel control, reach the activation point, and initiate the demolition of the facility.\",
-	\"Разрешены любые средства, найденные на месте. Сбор вооружения, ресурсов и модификация экипировки поощряются.\": \"Use any equipment found on site. Collecting weapons and resources and modifying gear are encouraged.\",
+	\"Проникнуть через портал, нейтрализовать все цели, вышедшие из-под контроля Цитадели, добраться до точки активации и инициировать подрыв объекта.\": \"Enter through the portal, neutralize all targets no longer under Citadel control, reach the activation point, and initiate the demolition of the facility.\",
+	\"Разрешены любые средства, найденные на месте. Сбор вооружения и ресурсов, а также модификация экипировки поощряются.\": \"Use any equipment found on site. Collecting weapons and resources and modifying gear are encouraged.\",
 
 	\"Права Чистильщика\": \"Cleaner Authorizations\",
 	\"Маршрут и эвакуация\": \"Transit and evacuation\",
@@ -42,7 +42,7 @@ const ENGLISH := {
 	\"Снаряжение и ресурсы\": \"Equipment and resources\",
 	\"Подбирать вооружение и материалы, заменять повреждённые узлы и модифицировать экипировку в поле.\": \"Recover weapons and materials, replace damaged components, and modify equipment in the field.\",
 	\"Управление объектом\": \"Facility controls\",
-	\"Включать поля подавления и аварийные системы. Инициировать подрыв только назначенного объекта.\": \"Enable suppression fields and emergency systems. Initiate demolition only at the assigned facility.\",
+	\"Включать поля подавления и аварийные системы. Инициировать подрыв только назначенного объекта.\": \"Enable suppression fields and emergency systems. Demolish only the designated facility.\",
 	\"Поддержка Цитадели\": \"Citadel support\",
 	\"Запрашивать данные об объекте, связь с куратором и медицинскую помощь до и после выхода.\": \"Request site data, contact your handler, and seek medical care before and after deployment.\",
 	\"Границы полномочий\": \"Limits of authority\",
@@ -53,7 +53,7 @@ const ENGLISH := {
 	\"Личные характеристики\": \"Personal Profile\",
 	\"Прежняя работа\": \"Former occupation\",
 	\"Контрабандист и сборщик оружия. После задержания принял службу Чистильщиком взамен тюремного срока.\": \"Smuggler and weapons assembler. After his arrest, he accepted service as a Cleaner in lieu of prison.\",
-	\"CMD-фактор\": \"CMD Factor\",
+	\"M-фактор\": \"M-Factor\",
 	\"Даёт ускоренную регенерацию, повышенную силу и быструю адаптацию к физическим нагрузкам.\": \"Grants accelerated regeneration, increased strength, and rapid adaptation to physical strain.\",
 	\"Заметки о Чистильщике\": \"Notes on the Cleaner\",
 	\"Быстрый.\": \"Fast.\",
@@ -74,7 +74,6 @@ const ENGLISH := {
 
 const typing_speed: float = 0.025
 const preview_model: PackedScene = preload(\"res://game/Player/visual_model_player.tscn\")
-const rotation_speed := 0.32
 
 @onready var panel: Panel = $Panel
 @onready var scroll: ScrollContainer = $Panel/Layout/Scroll
@@ -203,10 +202,6 @@ func _build_preview() -> void:
 	left_arm.rotate_z(deg_to_rad(18.0))
 	right_arm.rotate_z(deg_to_rad(-12.0))
 	pivot.add_child(model)
-
-func _process(delta: float) -> void:
-	if panel.visible and _page == 0:
-		pivot.rotate_y(rotation_speed * delta)
 "
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p7t6s"]
@@ -754,18 +749,10 @@ render_target_update_mode = 0
 [node name="Pivot" type="Node3D" parent="Panel/Layout/Scroll/Center/Content/Dossier/PreviewRow/Preview/Viewport" unique_id=1119514748]
 
 [node name="Camera" type="Camera3D" parent="Panel/Layout/Scroll/Center/Content/Dossier/PreviewRow/Preview/Viewport" unique_id=690772977]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, 3)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3, 0.48, 0)
 projection = 1
 current = true
 size = 1.65
-
-[node name="Key" type="DirectionalLight3D" parent="Panel/Layout/Scroll/Center/Content/Dossier/PreviewRow/Preview/Viewport" unique_id=1742619640]
-transform = Transform3D(0.7661291, 0.32156664, -0.55645406, 0, 0.8658247, 0.50034744, 0.6426867, -0.38333073, 0.6633335, 0, 0, 0)
-light_energy = 1.1
-
-[node name="Fill" type="DirectionalLight3D" parent="Panel/Layout/Scroll/Center/Content/Dossier/PreviewRow/Preview/Viewport" unique_id=1874177559]
-transform = Transform3D(-0.7069692, -0.18318535, 0.68310887, 0, 0.9658739, 0.25901282, -0.70724434, 0.18311408, -0.6828431, 0, 0, 0)
-light_energy = 0.5
 
 [node name="Mission" type="VBoxContainer" parent="Panel/Layout/Scroll/Center/Content/Dossier" unique_id=1714464554]
 layout_mode = 2
@@ -787,7 +774,7 @@ mouse_filter = 2
 layout_mode = 2
 theme_override_colors/font_color = Color(0.933333, 0.945098, 0.972549, 1)
 theme_override_fonts/font = ExtResource("2_c0x5f")
-text = "Проникнуть через портал, нейтрализовать все цели, утратившие контроль, добраться до точки активации и инициировать подрыв объекта."
+text = "Проникнуть через портал, нейтрализовать все цели, вышедшие из-под контроля Цитадели, добраться до точки активации и инициировать подрыв объекта."
 autowrap_mode = 3
 
 [node name="Equipment" type="Label" parent="Panel/Layout/Scroll/Center/Content/Dossier/Mission" unique_id=1039024718]
@@ -1008,23 +995,23 @@ custom_minimum_size = Vector2(0, 1)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="CMD" type="VBoxContainer" parent="Panel/Layout/Scroll/Center/Content/Profile" unique_id=1943608397]
+[node name="M-factor" type="VBoxContainer" parent="Panel/Layout/Scroll/Center/Content/Profile" unique_id=1943608397]
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="Title" type="Label" parent="Panel/Layout/Scroll/Center/Content/Profile/CMD" unique_id=1471974662]
+[node name="Title" type="Label" parent="Panel/Layout/Scroll/Center/Content/Profile/M-factor" unique_id=1471974662]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.933333, 0.945098, 0.972549, 1)
 theme_override_fonts/font = ExtResource("2_c0x5f")
 theme_override_font_sizes/font_size = 20
-text = "CMD-фактор"
+text = "M-фактор"
 
-[node name="Rule" type="ColorRect" parent="Panel/Layout/Scroll/Center/Content/Profile/CMD" unique_id=627540264]
+[node name="Rule" type="ColorRect" parent="Panel/Layout/Scroll/Center/Content/Profile/M-factor" unique_id=627540264]
 custom_minimum_size = Vector2(0, 1)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Effects" type="Label" parent="Panel/Layout/Scroll/Center/Content/Profile/CMD" unique_id=1751608098]
+[node name="Effects" type="Label" parent="Panel/Layout/Scroll/Center/Content/Profile/M-factor" unique_id=1751608098]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.933333, 0.945098, 0.972549, 1)
 theme_override_fonts/font = ExtResource("2_c0x5f")

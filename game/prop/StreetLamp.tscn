@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://crknx4gx3q5wb"]
+
+[ext_resource type="ArrayMesh" uid="uid://b04csdvkdn8vy" path="res://assets/models/lamp_straight_post.obj" id="1_2g2dd"]
+[ext_resource type="Texture2D" uid="uid://bt7mf0vv2tjf0" path="res://assets/textures/white_radial_gradient.png" id="1_2o1fa"]
+[ext_resource type="Material" uid="uid://blwlp10ju341k" path="res://assets/material/roof.tres" id="1_i4re6"]
+[ext_resource type="Script" uid="uid://ellfram67441" path="res://game/prop/street_lamp.gd" id="1_rceh5"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4hct6"]
+shading_mode = 0
+albedo_color = Color(0.74, 0.71188, 0.31820002, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vnnpa"]
+size = Vector3(0.39, 0.6, 0.39)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kdsuu"]
+size = Vector3(0.6, 6.7, 0.6)
+
+[node name="StreetLamp" type="RigidBody3D" unique_id=101432170 groups=["prop"]]
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("1_rceh5")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1481812089]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 3.075, 0)
+material_override = SubResource("StandardMaterial3D_4hct6")
+mesh = SubResource("BoxMesh_vnnpa")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="MeshInstance3D" unique_id=1102547777]
+light_color = Color(0.7411765, 0.7137255, 0.31764707, 1)
+light_energy = 8.0
+light_bake_mode = 1
+omni_range = 10.0
+
+[node name="Sprite3D" type="Sprite3D" parent="MeshInstance3D" unique_id=1003663972]
+modulate = Color(0.74, 0.71188, 0.31820002, 0.13725491)
+billboard = 1
+texture = ExtResource("1_2o1fa")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=582026088]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3753737, 0)
+shape = SubResource("BoxShape3D_kdsuu")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1138251047]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, -3, 0)
+material_override = ExtResource("1_i4re6")
+mesh = ExtResource("1_2g2dd")

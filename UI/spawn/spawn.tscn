@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://nylivsld8485" path="res://assets/icon/planet/planet4.png" id="5_h60il"]
 [ext_resource type="FontFile" uid="uid://vpmakd0urni6" path="res://Undertale-Battle-Font.ttf-5b3f8609511f8e0c8fc5e3287eaa9635.fontdata" id="6_d3066"]
 [ext_resource type="Texture2D" uid="uid://c5nwuqqpajs21" path="res://assets/skybox/toxic.png" id="6_sdvxd"]
+[ext_resource type="Texture2D" uid="uid://dtdkuronxwg43" path="res://assets/icon/planet/planet6.png" id="7_22p22"]
 [ext_resource type="Texture2D" uid="uid://bb3666nf0owbg" path="res://assets/skybox/blood.png" id="7_hx65u"]
 [ext_resource type="Texture2D" uid="uid://cb05tr8vveabo" path="res://assets/skybox/rust.png" id="8_a1nv8"]
 [ext_resource type="Texture2D" uid="uid://dafwutn5rbso" path="res://assets/skybox/pale.png" id="9_t7lqh"]
@@ -81,6 +82,7 @@
 [ext_resource type="Texture2D" uid="uid://dgl68glgk38ir" path="res://assets/icon/prop/plush.png" id="60_r5g20"]
 [ext_resource type="Texture2D" uid="uid://kg48b6cljwbh" path="res://assets/textures/water.png" id="61_7addr"]
 [ext_resource type="Texture2D" uid="uid://3hqnq4w7des4" path="res://assets/icon/prop/colorball.png" id="62_d6vnn"]
+[ext_resource type="Texture2D" uid="uid://c6txv2ne4cc7y" path="res://assets/icon/prop/StreetLamp.png" id="63_qrwqw"]
 [ext_resource type="Texture2D" uid="uid://bc8km00407rxy" path="res://assets/icon/shield.png" id="66_63tcv"]
 [ext_resource type="Texture2D" uid="uid://b3cfn606itdpf" path="res://assets/icon/LogoDeath.png" id="67_5txe2"]
 [ext_resource type="Texture2D" uid="uid://c3dbaab2abk15" path="res://assets/textures/log.png" id="70_1nudv"]
@@ -219,7 +221,7 @@ target_node = NodePath("../../../../..")
 [node name="card4" parent="Panel/ScrollContainer/VBoxContainer/GridContainer" unique_id=2023203451 node_paths=PackedStringArray("target_node") instance=ExtResource("2_2pp8e")]
 layout_mode = 2
 text = "Supermass"
-img = ExtResource("4_a1nv8")
+img = ExtResource("7_22p22")
 type = "gravity"
 target_node = NodePath("../../../../..")
 
@@ -761,21 +763,21 @@ target_node = NodePath("../../../../..")
 
 [node name="card10" parent="Panel/ScrollContainer/VBoxContainer/GridContainer6" unique_id=1848335106 node_paths=PackedStringArray("target_node") instance=ExtResource("2_2pp8e")]
 layout_mode = 2
-text = "tree1"
+text = "tree 1"
 img = ExtResource("41_rq4f4")
 type = "props"
 target_node = NodePath("../../../../..")
 
 [node name="card11" parent="Panel/ScrollContainer/VBoxContainer/GridContainer6" unique_id=1860055891 node_paths=PackedStringArray("target_node") instance=ExtResource("2_2pp8e")]
 layout_mode = 2
-text = "tree2"
+text = "tree 2"
 img = ExtResource("42_qhjgh")
 type = "props"
 target_node = NodePath("../../../../..")
 
 [node name="card18" parent="Panel/ScrollContainer/VBoxContainer/GridContainer6" unique_id=1672407435 node_paths=PackedStringArray("target_node") instance=ExtResource("2_2pp8e")]
 layout_mode = 2
-text = "tree3"
+text = "tree 3"
 img = ExtResource("48_lsa26")
 type = "props"
 target_node = NodePath("../../../../..")
@@ -820,6 +822,13 @@ target_node = NodePath("../../../../..")
 layout_mode = 2
 text = "feronLL"
 img = ExtResource("58_kwbp6")
+type = "props"
+target_node = NodePath("../../../../..")
+
+[node name="card22" parent="Panel/ScrollContainer/VBoxContainer/GridContainer6" unique_id=1713309845 node_paths=PackedStringArray("target_node") instance=ExtResource("2_2pp8e")]
+layout_mode = 2
+text = "street lamp"
+img = ExtResource("63_qrwqw")
 type = "props"
 target_node = NodePath("../../../../..")
 

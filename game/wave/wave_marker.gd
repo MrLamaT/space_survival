@@ -39,9 +39,9 @@ const PROPS = {
 	"balloon": "res://game/prop/balloon.tscn",
 	"workbench": "res://game/prop/workbench.tscn",
 	"spring": "res://game/prop/spring.tscn",
-	"tree1": "res://game/prop/tree.tscn",
-	"tree2": "res://game/prop/tree2.tscn",
-	"tree3": "res://game/prop/tree3.tscn",
+	"tree 1": "res://game/prop/tree.tscn",
+	"tree 2": "res://game/prop/tree2.tscn",
+	"tree 3": "res://game/prop/tree3.tscn",
 	"sanitary fungus 1": "res://game/prop/HpBoost.tscn",
 	"sanitary fungus 2": "res://game/prop/HpBoostCitadel.tscn",
 	"ERROR": "res://game/prop/error.tscn",
@@ -52,6 +52,7 @@ const PROPS = {
 	"beach ball": "res://game/prop/beachball.tscn",
 	"color ball": "res://game/prop/colorball.tscn",
 	"feronLL": "res://game/prop/feronLL.tscn",
+	"street lamp": "res://game/prop/StreetLamp.tscn",
 	"plush": "res://game/prop/plush.tscn"
 }
 var scene

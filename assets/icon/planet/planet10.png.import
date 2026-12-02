@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dr8vo2f4e1xq8"
-path="res://.godot/imported/lighthouselight.png-25475398fbcb9d301372c6946c76ad57.ctex"
+uid="uid://dfkxxm7e75u8n"
+path="res://.godot/imported/planet10.png-cf597723cb40b99be10c10223cdb29fd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/lighthouselight.png"
-dest_files=["res://.godot/imported/lighthouselight.png-25475398fbcb9d301372c6946c76ad57.ctex"]
+source_file="res://assets/icon/planet/planet10.png"
+dest_files=["res://.godot/imported/planet10.png-cf597723cb40b99be10c10223cdb29fd.ctex"]
 
 [params]
 
@@ -37,4 +37,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=0
+detect_3d/compress_to=1

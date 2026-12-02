@@ -7,13 +7,8 @@ class_name WeaponSystem
 
 var current_weapon: Node3D = null
 var current_weapon_name: String = ""
-var fire_rate: float = 0.2
-var last_fire_time: float = 0.0
-var stamina_cost_per_shot: float = 8.0
-var min_energy_to_shoot: float = 5.0
-
-var is_alt_shooting: bool = false
-var last_alt_fire_time: float = 0.0
+var last_fire_time: float = 0.0 # Время последнего обычного выстрела в секундах
+var last_alt_fire_time: float = 0.0 # Время последнего альтернативного выстрела в секундах
 
 var weapon_slots: Dictionary = {
 	1: "",
@@ -26,6 +21,16 @@ var weapon_slots: Dictionary = {
 	8: ""
 }
 
+# Поля настроек оружия:
+# weapon_scene — сцена, из которой создаётся узел оружия.
+# fire_rate — минимальный интервал между выстрелами в секундах.
+# energy_cost — расход энергии за одно использование.
+# shoot_animation — название анимации использования оружия.
+# reload_animation — название анимации, запускаемой при низком остатке энергии.
+# visible_node — имя узла оружия внутри hand_position.
+# node_fire_method — название метода, вызываемого на узле оружия.
+# alt — настройки альтернативного режима.
+# UI — интерфейс, открываемый вместо выстрела, если это поле задано.
 var weapons: Dictionary = {
 	"Vibro Spike": {
 		"weapon_scene": preload("res://game/item/Knife/Knife.tscn"),
@@ -139,9 +144,9 @@ var weapons: Dictionary = {
 	},
 }
 
-var weapon_scroll_cooldown: float = 0.0
-var weapon_scroll_delay: float = 0.15
-var current_weapon_slot: int = 1
+var weapon_scroll_cooldown: float = 0.0 # Оставшееся время до разрешения следующего переключения прокруткой
+var weapon_scroll_delay: float = 0.15 # Минимальный интервал между переключениями прокруткой
+var current_weapon_slot: int = 1 # Номер выбранного слота
 
 func _ready():
 	if not player:
@@ -153,52 +158,40 @@ func _process(delta):
 		weapon_scroll_cooldown -= delta
 	handle_weapon_input()
 
+# Обрабатывает переключение оружия прокруткой и выбор слотов клавишами.
 func handle_weapon_input():
 	if Global.IsDying:
 		return
 	if player and not player.movement_enabled:
 		return
 	if Input.is_action_just_pressed("NextWeapon"):
-		_switch_to_next_weapon()
+		_switch_weapon(1)
 	if Input.is_action_just_pressed("PreviousWeapon"):
-		_switch_to_previous_weapon()
+		_switch_weapon(-1)
 	for slot in range(1, 9):
 		if Input.is_action_just_pressed("+" + str(slot)):
 			_switch_to_slot(slot)
 			break
 
-func _switch_to_next_weapon():
-	if weapon_scroll_cooldown <= 0:
-		if player:
-			player.object_holder.release(false)
-		var start_slot = current_weapon_slot
-		var next_slot = start_slot
-		for i in range(1, 9):
-			var test_slot = start_slot + i
-			if test_slot > 8:
-				test_slot = test_slot - 8
-			if weapon_slots.get(test_slot, "") != "":
-				next_slot = test_slot
-				_switch_to_slot(next_slot)
-				weapon_scroll_cooldown = weapon_scroll_delay
-				return
-		print("No next weapon found, staying on current")
+# По кругу ищет непустой слот
+func _switch_weapon(direction: int) -> void:
+	if weapon_scroll_cooldown > 0:
+		return
+	if player:
+		player.object_holder.release(false)
+	for i in range(1, 9):
+		var test_slot = current_weapon_slot + i * direction
+		if test_slot > 8:
+			test_slot -= 8
+		elif test_slot < 1:
+			test_slot += 8
+		if weapon_slots.get(test_slot, "") != "":
+			_switch_to_slot(test_slot)
+			weapon_scroll_cooldown = weapon_scroll_delay
+			return
+	print("No weapon found, staying on current")
 
-func _switch_to_previous_weapon():
-	if weapon_scroll_cooldown <= 0:
-		if player:
-			player.object_holder.release(false)
-		var start_slot = current_weapon_slot
-		for i in range(1, 9):
-			var test_slot = start_slot - i
-			if test_slot < 1:
-				test_slot = test_slot + 8
-			if weapon_slots.get(test_slot, "") != "":
-				_switch_to_slot(test_slot)
-				weapon_scroll_cooldown = weapon_scroll_delay
-				return
-		print("No prev weapon found, staying on current")
-
+# Выбирает указанный слот
 func _switch_to_slot(slot: int):
 	if slot < 1 or slot > 8:
 		return
@@ -210,6 +203,7 @@ func _switch_to_slot(slot: int):
 	current_weapon_slot = slot
 	equip_weapon(weapon_name)
 
+# Показывает существующий узел оружия или создаёт его из сцены.
 func equip_weapon(weapon_name: String):
 	if current_weapon and weapon_name != "" and (weapons.has(weapon_name) or weapon_name == "None"):
 		current_weapon.visible = false
@@ -235,6 +229,7 @@ func equip_weapon(weapon_name: String):
 			if current_weapon.has_node("AnimationPlayer"):
 				current_weapon.get_node("AnimationPlayer").play("take")
 
+# Удаляет из hand_position узлы оружия, которого больше нет в слотах.
 func _cleanup_dead_weapons():
 	var active_weapon_names = []
 	for slot in range(1, 9):
@@ -258,7 +253,6 @@ func _cleanup_dead_weapons():
 	for child in children_to_remove:
 		child.queue_free()
 		print("Removed dead weapon: ", child.name)
-
 
 func shoot(is_alt: bool = false):
 	if not current_weapon:
@@ -326,15 +320,19 @@ func shoot(is_alt: bool = false):
 	else:
 		last_fire_time = current_time
 
+# Возвращает true, если указанный слот содержит непустое название оружия.
 func has_weapon_in_slot(slot: int) -> bool:
 	return weapon_slots.get(slot, "") != ""
 
+# Возвращает название оружия в слоте или пустую строку.
 func get_weapon_in_slot(slot: int) -> String:
 	return weapon_slots.get(slot, "")
 
+# Записывает название оружия в слот, не меняя экипированное оружие.
 func set_weapon_in_slot(slot: int, weapon_name: String):
 	weapon_slots[slot] = weapon_name
 
+# Проверяет наличие настроек альтернативного режима у выбранного оружия.
 func has_alt_weapon() -> bool:
 	if current_weapon_name == "" or not weapons.has(current_weapon_name):
 		return false

@@ -18,6 +18,3 @@ debug_fill = false
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1621387631]
 cast_shadow = 0
 mesh = SubResource("BoxMesh_11g11")
-
-[connection signal="body_entered" from="." to="." method="_on_body_entered"]
-[connection signal="body_exited" from="." to="." method="_on_body_exited"]
