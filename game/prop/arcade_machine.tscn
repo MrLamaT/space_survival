@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://br2sloinegdho"]
+
+[ext_resource type="ArrayMesh" uid="uid://dxoeleorljbad" path="res://assets/models/arcade_machine.obj" id="1_model"]
+[ext_resource type="Texture2D" uid="uid://bxj2sw3re86dx" path="res://assets/icon/citadelFlow.png" id="4_8blsq"]
+[ext_resource type="Material" uid="uid://blwlp10ju341k" path="res://assets/material/roof.tres" id="material_2"]
+[ext_resource type="Material" uid="uid://ced3fp744ebje" path="res://assets/material/sercilist.tres" id="material_3"]
+
+[sub_resource type="BoxShape3D" id="Shape_body"]
+size = Vector3(1.200913, 2.767, 1.2275)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ogwxu"]
+albedo_color = Color(0.89, 0.8505433, 0.7209, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8blsq"]
+albedo_color = Color(0.43137255, 0.20392157, 0.18431373, 1)
+uv1_world_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jpjqc"]
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+
+[node name="arcade_machine" type="RigidBody3D" unique_id=57119974 groups=["prop"]]
+collision_layer = 4
+collision_mask = 7
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=907336534]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3835, 0)
+shape = SubResource("Shape_body")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=22516630]
+mesh = ExtResource("1_model")
+surface_material_override/0 = SubResource("StandardMaterial3D_ogwxu")
+surface_material_override/1 = SubResource("StandardMaterial3D_8blsq")
+surface_material_override/2 = ExtResource("material_2")
+surface_material_override/3 = ExtResource("material_3")
+surface_material_override/4 = SubResource("StandardMaterial3D_jpjqc")
+
+[node name="Sprite3D" type="Sprite3D" parent="MeshInstance3D" unique_id=1697441897]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 0.167, -0.25, 0.5, 0.367)
+shaded = true
+texture_filter = 0
+texture = ExtResource("4_8blsq")

@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://deqvvikdr6e2"]
+
+[ext_resource type="ArrayMesh" uid="uid://lrpnxu05mfxt" path="res://assets/models/vending_machine.obj" id="1_model"]
+[ext_resource type="Material" uid="uid://dvo6ehb3isl83" path="res://assets/material/ceramics.tres" id="material_0"]
+[ext_resource type="Material" uid="uid://w0oel6ijdcgv" path="res://assets/material/glass.tres" id="material_2"]
+[ext_resource type="Material" uid="uid://blwlp10ju341k" path="res://assets/material/roof.tres" id="material_5"]
+[ext_resource type="Material" uid="uid://ced3fp744ebje" path="res://assets/material/sercilist.tres" id="material_7"]
+[ext_resource type="Material" uid="uid://bjsap3rtkfyvw" path="res://assets/material/turquoise_planks.tres" id="material_8"]
+
+[sub_resource type="BoxShape3D" id="Shape_body"]
+size = Vector3(1.536, 3.1625, 1.267)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3eeh4"]
+albedo_color = Color(0.6, 0, 0, 1)
+uv1_world_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w0i08"]
+albedo_color = Color(0.43137255, 0.20392157, 0.18431373, 1)
+uv1_world_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a4rs3"]
+albedo_color = Color(0.48235294, 0.22352941, 0.32941177, 1)
+uv1_world_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xkg8l"]
+albedo_color = Color(0.9019608, 0.73333335, 0.39607844, 1)
+uv1_world_triplanar = true
+
+[node name="vending_machine" type="RigidBody3D" unique_id=1935576875 groups=["prop"]]
+collision_layer = 4
+collision_mask = 7
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=321664634]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.58125, 0)
+shape = SubResource("Shape_body")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=551696571]
+mesh = ExtResource("1_model")
+surface_material_override/0 = ExtResource("material_0")
+surface_material_override/1 = SubResource("StandardMaterial3D_3eeh4")
+surface_material_override/2 = ExtResource("material_2")
+surface_material_override/3 = SubResource("StandardMaterial3D_w0i08")
+surface_material_override/4 = SubResource("StandardMaterial3D_a4rs3")
+surface_material_override/5 = ExtResource("material_5")
+surface_material_override/6 = SubResource("StandardMaterial3D_xkg8l")
+surface_material_override/7 = ExtResource("material_7")
+surface_material_override/8 = ExtResource("material_8")

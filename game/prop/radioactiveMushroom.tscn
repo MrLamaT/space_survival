@@ -1,21 +1,26 @@
-[gd_scene format=3 uid="uid://cuqa0xqye7em1"]
+[gd_scene format=3 uid="uid://djmgqauhiasx1"]
 
 [ext_resource type="PackedScene" uid="uid://b8f38ufpbuek8" path="res://game/radiation/radiation.tscn" id="1_31kaf"]
 [ext_resource type="Texture2D" uid="uid://cr5ul5pdj6va4" path="res://assets/flora/vomitMushroom.png" id="1_lgyh5"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_t5iwm"]
+radius = 1.0
 
-[node name="RadioactiveMushroom" type="Area3D" unique_id=1625545542]
+[node name="RadioactiveMushroom" type="RigidBody3D" unique_id=702140937 groups=["prop"]]
+collision_layer = 4
+collision_mask = 7
+lock_rotation = true
 
-[node name="Radiation" parent="." unique_id=1925595678 instance=ExtResource("1_31kaf")]
+[node name="Radiation" parent="." unique_id=619330185 instance=ExtResource("1_31kaf")]
+min_distance = 4.0
 
-[node name="Sprite3D" type="Sprite3D" parent="." unique_id=798332942]
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=802388815]
 transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 1.5, 0)
 billboard = 2
 shaded = true
 texture_filter = 0
 texture = ExtResource("1_lgyh5")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1108295455]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=214738603]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CylinderShape3D_t5iwm")

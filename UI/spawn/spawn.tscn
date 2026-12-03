@@ -60,6 +60,7 @@
 [ext_resource type="Texture2D" uid="uid://cs7g8jl11tc48" path="res://assets/textures/grass.png" id="43_l5m7m"]
 [ext_resource type="Texture2D" uid="uid://bd832m7qavblv" path="res://assets/textures/grid.png" id="44_neoys"]
 [ext_resource type="Texture2D" uid="uid://c2l7vw6lkc1tx" path="res://assets/icon/prop/HpBoost.png" id="45_itu7d"]
+[ext_resource type="Texture2D" path="res://assets/icon/prop/shirt_rack.png" id="Texture_shirt_rack"]
 [ext_resource type="Texture2D" uid="uid://d3ci5vnfgnyw1" path="res://assets/icon/Eanim2.png" id="46_0xjbb"]
 [ext_resource type="Texture2D" uid="uid://c56dbv80c06rm" path="res://assets/icon/prop/HpBoost2.png" id="46_6bg5j"]
 [ext_resource type="Texture2D" uid="uid://caoe8eleslsc5" path="res://assets/icon/prop/watermelon.png" id="47_l5m7m"]
@@ -100,6 +101,10 @@
 [ext_resource type="Texture2D" uid="uid://d2wv6yptvcqot" path="res://assets/textures/ice.png" id="83_03spi"]
 [ext_resource type="Texture2D" uid="uid://crxjai2b6hea8" path="res://assets/textures/lava.png" id="83_4bj0e"]
 [ext_resource type="Texture2D" uid="uid://bt8o2xrg7gjg0" path="res://assets/icon/select.png" id="85_h60il"]
+[ext_resource type="Texture2D" uid="uid://1mae48vnw6v6" path="res://assets/icon/prop/arcade_machine.png" id="Texture_arcade_machine"]
+[ext_resource type="Texture2D" uid="uid://b3tqj02emqwwq" path="res://assets/flora/peacock.png" id="Texture_poison_mushroom"]
+[ext_resource type="Texture2D" uid="uid://cr5ul5pdj6va4" path="res://assets/flora/vomitMushroom.png" id="Texture_radioactive_mushroom"]
+[ext_resource type="Texture2D" uid="uid://djb61wcg30deb" path="res://assets/icon/prop/vending_machine.png" id="Texture_vending_machine"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_do17e"]
 bg_color = Color(0, 0, 0, 0.5882353)
@@ -789,10 +794,45 @@ img = ExtResource("45_itu7d")
 type = "props"
 target_node = NodePath("../../../../..")
 
+[node name="RadioactiveMushroomCard" parent="Panel/ScrollContainer/VBoxContainer/GridContainer6" unique_id=234948639 node_paths=PackedStringArray("target_node") instance=ExtResource("2_2pp8e")]
+layout_mode = 2
+text = "radiation"
+img = ExtResource("Texture_radioactive_mushroom")
+type = "props"
+target_node = NodePath("../../../../..")
+
+[node name="PoisonMushroomCard" parent="Panel/ScrollContainer/VBoxContainer/GridContainer6" unique_id=1461240605 node_paths=PackedStringArray("target_node") instance=ExtResource("2_2pp8e")]
+layout_mode = 2
+text = "poison"
+img = ExtResource("Texture_poison_mushroom")
+type = "props"
+target_node = NodePath("../../../../..")
+
 [node name="card13" parent="Panel/ScrollContainer/VBoxContainer/GridContainer6" unique_id=1604753171 node_paths=PackedStringArray("target_node") instance=ExtResource("2_2pp8e")]
 layout_mode = 2
 text = "sanitary fungus 2"
 img = ExtResource("46_6bg5j")
+type = "props"
+target_node = NodePath("../../../../..")
+
+[node name="ArcadeMachineCard" parent="Panel/ScrollContainer/VBoxContainer/GridContainer6" unique_id=1867324912 node_paths=PackedStringArray("target_node") instance=ExtResource("2_2pp8e")]
+layout_mode = 2
+text = "arcade"
+img = ExtResource("Texture_arcade_machine")
+type = "props"
+target_node = NodePath("../../../../..")
+
+[node name="VendingMachineCard" parent="Panel/ScrollContainer/VBoxContainer/GridContainer6" unique_id=2063349786 node_paths=PackedStringArray("target_node") instance=ExtResource("2_2pp8e")]
+layout_mode = 2
+text = "vending machine"
+img = ExtResource("Texture_vending_machine")
+type = "props"
+target_node = NodePath("../../../../..")
+
+[node name="ShirtRackCard" parent="Panel/ScrollContainer/VBoxContainer/GridContainer6" node_paths=PackedStringArray("target_node") instance=ExtResource("2_2pp8e")]
+layout_mode = 2
+text = "shirt rack"
+img = ExtResource("Texture_shirt_rack")
 type = "props"
 target_node = NodePath("../../../../..")
 
