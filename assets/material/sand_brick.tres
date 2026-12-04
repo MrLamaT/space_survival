@@ -5,6 +5,7 @@
 [resource]
 albedo_color = Color(0.9019608, 0.73333335, 0.39607844, 1)
 albedo_texture = ExtResource("1_cp527")
+uv1_offset = Vector3(0.5, 0.5, 0.5)
 uv1_triplanar = true
 uv1_world_triplanar = true
 texture_filter = 0

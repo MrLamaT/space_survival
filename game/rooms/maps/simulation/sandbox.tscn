@@ -32,6 +32,11 @@
 [ext_resource type="PackedScene" uid="uid://co5j1wfw85gt6" path="res://game/decoration/home/home3.tscn" id="20_weu5r"]
 [ext_resource type="PackedScene" uid="uid://bdow2o2gyw6bg" path="res://game/blocks/roof.tscn" id="22_joaj5"]
 [ext_resource type="Material" uid="uid://btvvbjo13xi21" path="res://assets/material/plank.tres" id="22_qt861"]
+[ext_resource type="PackedScene" path="res://game/prop/poisonMushroom.tscn" id="30_2k70e"]
+[ext_resource type="PackedScene" uid="uid://deqvvikdr6e2" path="res://game/prop/vending_machine.tscn" id="30_ulaod"]
+[ext_resource type="PackedScene" uid="uid://br2sloinegdho" path="res://game/prop/arcade_machine.tscn" id="30_v6u8i"]
+[ext_resource type="PackedScene" uid="uid://djmgqauhiasx1" path="res://game/prop/radioactiveMushroom.tscn" id="31_rgbdl"]
+[ext_resource type="PackedScene" uid="uid://bhvrgv5rtlijb" path="res://game/prop/shirt_rack.tscn" id="33_rgbdl"]
 [ext_resource type="PackedScene" uid="uid://cjdydfcyoineg" path="res://game/prop/plush.tscn" id="34_70iat"]
 [ext_resource type="AudioStream" uid="uid://dynvn6ry0rbjr" path="res://assets/sound/nature.wav" id="38_80gio"]
 
@@ -746,6 +751,21 @@ exit = NodePath("../../Black/TeleportSimulation")
 [node name="TeleportSimulation3" parent="NavigationRegion3D" unique_id=602427484 node_paths=PackedStringArray("exit") instance=ExtResource("18_ab7pb")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -57, 0, -25)
 exit = NodePath("../../White/TeleportSimulation")
+
+[node name="PoisonMushroom" parent="NavigationRegion3D" unique_id=1140131682 instance=ExtResource("30_2k70e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 17.8)
+
+[node name="RadioactiveMushroom" parent="NavigationRegion3D" unique_id=702140937 instance=ExtResource("31_rgbdl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1, 17.8)
+
+[node name="arcade_machine" parent="NavigationRegion3D" unique_id=57119974 instance=ExtResource("30_v6u8i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 1, 17.8)
+
+[node name="shirt_rack" parent="NavigationRegion3D" unique_id=946682087 instance=ExtResource("33_rgbdl")]
+transform = Transform3D(0.7071068, 0, -0.70710665, 0, 1, 0, 0.70710665, 0, 0.7071068, -16, 1.4995478, 18.8)
+
+[node name="vending_machine" parent="NavigationRegion3D" unique_id=1935576875 instance=ExtResource("30_ulaod")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 1, 17.8)
 
 [node name="Dark" parent="." unique_id=255388417 instance=ExtResource("15_ujcsl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0.1, -65)

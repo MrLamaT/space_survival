@@ -461,7 +461,6 @@ skeleton = NodePath("../../..")
 
 [node name="Sprite3D" type="Sprite3D" parent="body/body" unique_id=390378250]
 transform = Transform3D(-1.639177e-07, 0, 3.75, 0, 3.75, 0, -3.75, 0, -1.639177e-07, -0.315, -0.225, 0)
-visible = false
 modulate = Color(0.76, 0.6429601, 0.17480001, 1)
 shaded = true
 texture_filter = 0

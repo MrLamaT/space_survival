@@ -92,7 +92,7 @@ transform = Transform3D(3.5, 0, 0, 0, 1, 0, 0, 0, 12.5, 0, 0, 18.75)
 [node name="OrganizerGive2" parent="." unique_id=2079606086 instance=ExtResource("8_mvuij")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -13.1)
 weapon = "Impulse"
-slot = 4
+slot = 5
 img = ExtResource("10_e5r6a")
 
 [node name="CurvedLiana" parent="." unique_id=1163670736 instance=ExtResource("11_ngvf4")]

@@ -20,8 +20,6 @@ var bullet_scene = preload("res://game/enemy_projectile/Enemy_projectile/Enemy_p
 func _ready():
 	super._ready()
 	SHOOT_COOLDOWN /= speed_multiplier
-	if is_boss:
-		$body/body/Sprite3D.visible = true
 	shatter_parts = [
 		$body/head,
 		$body/body,
