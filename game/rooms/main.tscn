@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://wstyeotnokcn" path="res://game/decoration/wall/wall.tscn" id="6_7o45e"]
 [ext_resource type="PackedScene" uid="uid://bjxdu0c8o6rrf" path="res://UI/menu/menu/menu.tscn" id="6_8lup6"]
 [ext_resource type="PackedScene" uid="uid://66f66cwy6tfc" path="res://game/decoration/table.tscn" id="8_vy737"]
+[ext_resource type="PackedScene" uid="uid://cjdydfcyoineg" path="res://game/prop/plush.tscn" id="10_xmdg8"]
 
 [sub_resource type="Animation" id="Animation_7o45e"]
 length = 0.001
@@ -166,6 +167,10 @@ transform = Transform3D(-1.8474118e-07, 0, 7.937516, 0, 8.890741, 0, -4.2263856,
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AreaLight" unique_id=167207935]
 shape = SubResource("BoxShape3D_7o45e")
+
+[node name="plush" parent="." unique_id=1828673876 instance=ExtResource("10_xmdg8")]
+transform = Transform3D(0.7071067, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, 0.7071067, 1.75, 1.6, -4.25)
+skin = "fox_black"
 
 [connection signal="animation_finished" from="On" to="." method="_on_on_animation_finished"]
 [connection signal="mouse_entered" from="AreaLight" to="." method="_on_area_light_mouse_entered"]

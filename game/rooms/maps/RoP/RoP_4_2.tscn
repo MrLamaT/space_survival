@@ -25,7 +25,7 @@
 [ext_resource type="PackedScene" uid="uid://cwuqgfd843rge" path="res://game/decoration/container.tscn" id="17_dw61b"]
 [ext_resource type="PackedScene" uid="uid://b3rxfbmsi1qv2" path="res://game/prop/workbench.tscn" id="17_j1byu"]
 [ext_resource type="PackedScene" uid="uid://bu5guigkf6xux" path="res://game/decoration/unfinished_robots.tscn" id="18_cqmcf"]
-[ext_resource type="PackedScene" uid="uid://baf8dlttmni7" path="res://game/portal/portal.tscn" id="18_iepj1"]
+[ext_resource type="PackedScene" uid="uid://2vi47bqbi58f" path="res://game/portal/portal_finish.tscn" id="18_iepj1"]
 [ext_resource type="PackedScene" uid="uid://ckqg38pdvnigu" path="res://game/decoration/wall/latticeWall.tscn" id="18_q2c33"]
 [ext_resource type="PackedScene" uid="uid://clmin385tevr1" path="res://game/decoration/wall/elevator.tscn" id="19_5vdi1"]
 [ext_resource type="PackedScene" uid="uid://dfiu4jlcpw5b4" path="res://game/wave/wave.tscn" id="19_h7ems"]
@@ -844,9 +844,8 @@ transform = Transform3D(-10.25, 0, -2.4385822e-06, 0, 1, 0, 1.547707e-06, 0, -16
 [node name="dirt2" parent="floor_ceiling/room5" unique_id=933107749 instance=ExtResource("4_e2may")]
 transform = Transform3D(-10.25, 0, -2.4385822e-06, 0, 1, 0, 1.547707e-06, 0, -16.15, -5.35, 49.5, 9)
 
-[node name="portal" parent="floor_ceiling/room5" unique_id=2061914237 groups=["portal_end"] instance=ExtResource("18_iepj1")]
+[node name="portal_finish" parent="floor_ceiling/room5" unique_id=2061914237 instance=ExtResource("18_iepj1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 40.51, 6)
-skin = 1
 level = 4
 
 [node name="corridor11" parent="floor_ceiling" unique_id=2055780126 instance=ExtResource("10_s4qug")]
