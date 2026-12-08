@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://c1rm15pa0qodi" path="res://game/portal/portal.gd" id="1_6pdco"]
 [ext_resource type="ArrayMesh" uid="uid://brkbb48ta4nkm" path="res://assets/models/Cube.obj" id="2_8l8m4"]
-[ext_resource type="PackedScene" uid="uid://pxde681k2c4w" path="res://game/prop/column.tscn" id="8_bguse"]
 [ext_resource type="PackedScene" uid="uid://dod24ouleti6" path="res://game/decoration/PC1.tscn" id="8_syhg2"]
 [ext_resource type="Texture2D" uid="uid://qqhtat72gma3" path="res://assets/portrait.png" id="10_bguse"]
 [ext_resource type="Texture2D" uid="uid://ccpmoysk2fpo8" path="res://assets/textures/ventilationDoor.png" id="12_4ie0m"]
@@ -115,10 +114,6 @@ shape = SubResource("BoxShape3D_we58f")
 [node name="PC1" parent="." unique_id=1029461300 instance=ExtResource("8_syhg2")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.6, 1.5, 0)
 nameUI = "skins"
-
-[node name="column" parent="." unique_id=1828673876 instance=ExtResource("8_bguse")]
-transform = Transform3D(0.664463, -0.664463, -0.34202012, 0.70710677, 0.70710677, 0, 0.24184474, -0.24184474, 0.9396926, -2, 0.25, -1)
-freeze = true
 
 [node name="secretLama" type="MeshInstance3D" parent="." unique_id=1712991297]
 transform = Transform3D(-0.5, 0, -7.54979e-08, 0, 0.5, 0, 7.54979e-08, 0, -0.5, -3, 1, 0)

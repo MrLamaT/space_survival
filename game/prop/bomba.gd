@@ -7,6 +7,7 @@ const RING_SCENE := preload(
 	"res://game/enemy_projectile/Ring_projectile/Ring_projectile.tscn"
 )
 
+# Задержка перед первой волной в секундах.
 const WAVE_DELAY: float = 2.5
 
 @export_range(1, 5999, 1) var duration_seconds: int = 5
@@ -22,6 +23,7 @@ const WAVE_DELAY: float = 2.5
 @onready var flash_animation: AnimationPlayer = $FlashLayer/AnimationPlayer
 
 var tick: bool = false
+# Оставшееся время на таймере, при котором прозвучит следующий тик.
 var next_tick_at: float = 0.0
 var exploding: bool = false
 
@@ -30,6 +32,7 @@ var _waves_complete: bool = false
 var _waiting_for_respawn: bool = false
 
 var _wave_delay_left: float = 0.0
+# Индекс в отсортированном списке волн. Значение -1 означает, что первая волна ещё не началась.
 var _wave_index: int = -1
 
 var _wave_numbers: Array[int] = []
@@ -132,6 +135,7 @@ func _start_next_wave() -> void:
 		if is_instance_valid(enemy):
 			_spawned_enemies.append(enemy)
 
+# Если остались только glitchy-враги, наносит им урон и ждёт завершения их смерти.
 func _has_wave_enemies() -> bool:
 	var alive: Array[Node3D] = []
 	for enemy in _spawned_enemies:
@@ -182,6 +186,7 @@ func _reset_failed_attempt() -> void:
 	_update_display(duration_seconds)
 	add_to_group("interactive_objects")
 
+# Сохраняет прогресс пройденных волн. После возрождения таймер запускается с полной длительности.
 func _pause_until_respawn() -> void:
 	$AudioSiren.stop()
 	tick = false

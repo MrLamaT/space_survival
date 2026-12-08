@@ -20,6 +20,7 @@ const MESH_PATHS = [
 	^"Node3D/legs2/MeshInstance3D",
 ]
 
+## "random" выбирает вариант из SKIN_TEXTURES. "fox_white" использует текстуру из сцены.
 @export var skin: String = "random"
 
 func _ready() -> void:

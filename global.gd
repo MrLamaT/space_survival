@@ -57,8 +57,7 @@ var game_settings: Dictionary = {
 	"GhostMod": false,
 	"FreezeEnemies": false,
 	"checkpoint": Vector3(0.0, 0.0, 0.0),
-	"min_y": -5.0,
-	"music": ""
+	"min_y": -5.0
 }
 
 func _ready():

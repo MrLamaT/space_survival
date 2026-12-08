@@ -1,7 +1,9 @@
 extends Node
 
+## Проп удаляется, если его мировая координата Y выходит за пределы ±kill_height.
 @export var kill_height: float = 1000.0
 @export var kill_group: String = "prop"
+## Интервал проверки пропов в секундах.
 @export var check_interval: float = 0.1 
 
 var timer: float = 0.0

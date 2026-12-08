@@ -1,11 +1,13 @@
 extends RigidBody3D
 
-@export var kick_force := 20.0        # Базовая сила удара
+## Базовая сила удара
+@export var kick_force := 20.0        
 
 func _on_area_3d_body_entered(body: Node):
 	if body.is_in_group("player"):
 		kick_ball(body)
 
+# Отталкивает мяч от игрока. Скорость игрока усиливает толчок и вращение.
 func kick_ball(player_in_area):
 	var player_speed = player_in_area.velocity.length()
 	var speed_multiplier = 1.0 + player_speed * 0.15

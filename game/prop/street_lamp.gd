@@ -1,5 +1,6 @@
 extends RigidBody3D
 
+## Включает голубой вариант лампы
 @export var blue: bool = false
 
 func _ready() -> void:

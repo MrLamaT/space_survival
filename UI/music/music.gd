@@ -1,10 +1,20 @@
 extends Node2D
 
+# Сообщает имя MP3-файла, выбранного в списке.
+signal track_selected(file_name: String)
+
 @onready var vbox_container = $Panel/ScrollContainer/VBoxContainer
 @onready var path_label = $Panel/path
 
+var _selected_file_name := ""
+
 const MUSIC_SLOT_SCENE = preload("res://UI/music/music_slot.tscn")
-var current_slot = null
+
+func set_selected_track(file_name: String) -> void:
+	_selected_file_name = file_name
+	for slot in vbox_container.get_children():
+		var selected: bool = file_name != "" and str(slot.get_meta("file_name", "")) == file_name
+		slot.call("set_selected", selected)
 
 func _ready() -> void:
 	var music_path = ProjectSettings.globalize_path("user://") + "music/"
@@ -13,12 +23,6 @@ func _ready() -> void:
 	if not dir.dir_exists("music"):
 		dir.make_dir("music")
 	load_music_files()
-	Global.game_settings["music"] = ""
-	var music_node = get_tree().get_first_node_in_group("music")
-	music_node._check_and_play_custom_music()
-
-func _on_path_text_changed(_new_text: String) -> void:
-	path_label.text = ProjectSettings.globalize_path("user://") + "music/"
 
 func _on_label_button_pressed(_id: String) -> void:
 	load_music_files()
@@ -45,7 +49,7 @@ func load_music_files() -> void:
 				var button = slot.get_node("Panel/Button")
 				button.pressed.connect(_on_slot_button_pressed.bind(slot))
 			vbox_container.add_child(slot)
-	current_slot = null
+			slot.set_selected(file == _selected_file_name)
 
 func load_cover(slot: Control, file_name: String) -> void:
 	var cover_extensions = [".jpg", ".jpeg", ".png", ".webp"]
@@ -62,50 +66,6 @@ func load_cover(slot: Control, file_name: String) -> void:
 	card.texture = preload("res://assets/icon/note.png")
 
 func _on_slot_button_pressed(slot: Control) -> void:
-	var music_node = get_tree().get_first_node_in_group("music")
-	var file_path = slot.get_meta("file_path")
-	if not file_path:
-		print("Путь к файлу не найден")
-		return
-	var file_name = slot.get_meta("file_name")
-	if not file_name:
-		print("Имя файла не найдено")
-		return
-	if current_slot == slot:
-		current_slot = null
-		reset_slot_styles()
-		Global.game_settings["music"] = ""
-		music_node._check_and_play_custom_music()
-		return
-	reset_slot_styles()
-	Global.game_settings["music"] = file_name
-	current_slot = slot
-	highlight_slot(slot)
-	music_node._check_and_play_custom_music()
-
-func highlight_slot(slot: Control) -> void:
-	if slot.has_node("Panel"):
-		var panel = slot.get_node("Panel")
-		if panel is Panel:
-			var style = StyleBoxFlat.new()
-			style.bg_color = Color("800e21ff")
-			style.border_width_left = 2
-			style.border_width_right = 2
-			style.border_width_top = 2
-			style.border_width_bottom = 2
-			style.border_color = Color(1, 1, 1, 1)
-			panel.add_theme_stylebox_override("panel", style)
-
-func reset_slot_styles() -> void:
-	for child in vbox_container.get_children():
-		if child.has_node("Panel"):
-			var panel = child.get_node("Panel")
-			if panel is Panel:
-				var style = StyleBoxFlat.new()
-				style.bg_color = Color("00000096")
-				style.border_width_left = 1
-				style.border_width_right = 1
-				style.border_width_top = 1
-				style.border_width_bottom = 1
-				style.border_color = Color(1, 1, 1, 1)
-				panel.add_theme_stylebox_override("panel", style)
+	var file_name := str(slot.get_meta("file_name", ""))
+	if not file_name.is_empty():
+		track_selected.emit(file_name)

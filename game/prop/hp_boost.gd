@@ -14,6 +14,7 @@ func _ready() -> void:
 		icon1.modulate = _secondary_color
 		icon2.modulate = _secondary_color
 
+# Расходует гриб, восстанавливает здоровье и запоминает позицию игрока как контрольную точку.
 func trigger_interaction():
 	if Particles.emitting:
 		Particles.emitting = false
