@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/nightstand.obj" id="model"]
+[ext_resource type="Material" path="res://assets/material/grid.tres" id="mat_0"]
+[ext_resource type="Material" path="res://assets/material/oak_planks.tres" id="mat_1"]
+[ext_resource type="Material" path="res://assets/material/spruce_planks.tres" id="mat_2"]
+
+[sub_resource type="BoxShape3D" id="body_shape"]
+size = Vector3(1.29, 1.62375, 0.9315)
+
+[node name="nightstand" type="RigidBody3D" groups=["prop"]]
+collision_layer = 4
+collision_mask = 7
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+position = Vector3(-0, 0.195, -0.01575)
+scale = Vector3(1.5, 1.5, 1.5)
+mesh = ExtResource("model")
+surface_material_override/0 = ExtResource("mat_2")
+surface_material_override/1 = ExtResource("mat_2")
+surface_material_override/2 = ExtResource("mat_2")
+surface_material_override/3 = ExtResource("mat_2")
+surface_material_override/4 = ExtResource("mat_2")
+surface_material_override/5 = ExtResource("mat_2")
+surface_material_override/6 = ExtResource("mat_1")
+surface_material_override/7 = ExtResource("mat_0")
+surface_material_override/8 = ExtResource("mat_2")
+surface_material_override/9 = ExtResource("mat_1")
+surface_material_override/10 = ExtResource("mat_0")
+surface_material_override/11 = ExtResource("mat_2")
+surface_material_override/12 = ExtResource("mat_1")
+surface_material_override/13 = ExtResource("mat_0")
+surface_material_override/14 = ExtResource("mat_2")
+surface_material_override/15 = ExtResource("mat_2")
+surface_material_override/16 = ExtResource("mat_2")
+surface_material_override/17 = ExtResource("mat_2")
+surface_material_override/18 = ExtResource("mat_2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.811875, 0)
+shape = SubResource("body_shape")

@@ -74,6 +74,7 @@ func start_flying_away():
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if body.has_method("take_damage"):
+		$Trail3D.emitting = true
 		body.take_damage(damage)
 		is_hit = true
 		speed = 0.0

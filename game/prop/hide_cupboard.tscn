@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://b28tqnqv2niy8"]
+
+[ext_resource type="Script" uid="uid://clpwncyovsela" path="res://game/prop/hide_cupboard.gd" id="1_5hx60"]
+[ext_resource type="Material" uid="uid://b6ey8p5oq1g26" path="res://assets/material/spruce_planks.tres" id="2_jmabo"]
+[ext_resource type="Material" uid="uid://b4vpww88hk8pl" path="res://assets/material/oak_planks.tres" id="3_1ntew"]
+[ext_resource type="AudioStream" uid="uid://dwsj25qedus5j" path="res://assets/sound/venti.mp3" id="5_r758e"]
+[ext_resource type="ArrayMesh" uid="uid://bto0oufak4tjy" path="res://assets/models/hide_cupboard.obj" id="model"]
+
+[sub_resource type="BoxShape3D" id="body_shape"]
+size = Vector3(1.8, 2.64, 1.26)
+
+[node name="hide_cupboard" type="RigidBody3D" unique_id=1563894439 groups=["prop"]]
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("1_5hx60")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1857560161]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, -0.06, -0.06)
+mesh = ExtResource("model")
+surface_material_override/0 = ExtResource("2_jmabo")
+surface_material_override/1 = ExtResource("3_1ntew")
+surface_material_override/2 = ExtResource("2_jmabo")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=361041531]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.32, 0)
+shape = SubResource("body_shape")
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=1817194134]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 1.25)
+
+[node name="open" type="AudioStreamPlayer2D" parent="." unique_id=693090305]
+stream = ExtResource("5_r758e")

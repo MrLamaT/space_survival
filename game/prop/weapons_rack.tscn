@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://ct50fvpmg1i2m"]
+
+[ext_resource type="PackedScene" uid="uid://gwq81slq1cw4" path="res://game/item/hand_item.tscn" id="5_hk4kr"]
+[ext_resource type="Texture2D" uid="uid://yil4eemr5kwt" path="res://assets/weapon/engineers_cleaver.png" id="6_2htpe"]
+[ext_resource type="Material" uid="uid://b13woidexe2me" path="res://assets/material/grid.tres" id="mat_0"]
+[ext_resource type="Material" uid="uid://blwlp10ju341k" path="res://assets/material/roof.tres" id="mat_1"]
+[ext_resource type="Material" uid="uid://ced3fp744ebje" path="res://assets/material/sercilist.tres" id="mat_2"]
+[ext_resource type="ArrayMesh" uid="uid://cw651tx1dv8fo" path="res://assets/models/weapons_rack.obj" id="model"]
+
+[sub_resource type="BoxShape3D" id="body_shape"]
+size = Vector3(2.85, 2.875, 1.15)
+
+[node name="weapons_rack" type="RigidBody3D" unique_id=1743609107 groups=["prop"]]
+collision_layer = 4
+collision_mask = 7
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=89516545]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, -0.105, -0.0240625)
+mesh = ExtResource("model")
+surface_material_override/0 = ExtResource("mat_1")
+surface_material_override/1 = ExtResource("mat_0")
+surface_material_override/2 = ExtResource("mat_2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=865881684]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0)
+shape = SubResource("body_shape")
+
+[node name="handItem" parent="." unique_id=837608605 instance=ExtResource("5_hk4kr")]
+transform = Transform3D(0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0, 1, -0.8, 2.25, -0.3)
+
+[node name="handItem4" parent="." unique_id=883558313 instance=ExtResource("5_hk4kr")]
+transform = Transform3D(0.99999994, 0, 0, 0, -4.3711385e-08, 1, 0, -0.99999994, -4.371139e-08, -0.8, 1.355, 0.1)
+texture = ExtResource("6_2htpe")
+
+[node name="handItem5" parent="." unique_id=1144731657 instance=ExtResource("5_hk4kr")]
+transform = Transform3D(0.99999994, 0, 0, 0, -4.3711385e-08, 1, 0, -0.99999994, -4.371139e-08, 0.8, 1.355, 0.1)
+texture = ExtResource("6_2htpe")
+
+[node name="handItem6" parent="." unique_id=2125013901 instance=ExtResource("5_hk4kr")]
+transform = Transform3D(0.99999994, 0, 0, 0, -4.3711385e-08, 1, 0, -0.99999994, -4.371139e-08, 0, 1.355, 0.1)
+texture = ExtResource("6_2htpe")
+
+[node name="handItem2" parent="." unique_id=1847188982 instance=ExtResource("5_hk4kr")]
+transform = Transform3D(0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0, 1, 0.8, 2.25, -0.3)
+
+[node name="handItem3" parent="." unique_id=695848394 instance=ExtResource("5_hk4kr")]
+transform = Transform3D(0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0, 1, 0, 2.25, -0.3)

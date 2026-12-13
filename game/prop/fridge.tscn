@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/fridge.obj" id="model"]
+[ext_resource type="Material" path="res://assets/material/ceramics.tres" id="mat_0"]
+[ext_resource type="Material" path="res://assets/material/grid.tres" id="mat_1"]
+[ext_resource type="Material" path="res://assets/material/roof.tres" id="mat_2"]
+
+[sub_resource type="BoxShape3D" id="body_shape"]
+size = Vector3(2.22, 3.33, 2.0325)
+
+[node name="fridge" type="RigidBody3D" groups=["prop"]]
+collision_layer = 4
+collision_mask = 7
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+position = Vector3(-0, 0.015, -0.10125)
+scale = Vector3(3.0, 3.0, 3.0)
+mesh = ExtResource("model")
+surface_material_override/0 = ExtResource("mat_0")
+surface_material_override/1 = ExtResource("mat_0")
+surface_material_override/2 = ExtResource("mat_0")
+surface_material_override/3 = ExtResource("mat_0")
+surface_material_override/4 = ExtResource("mat_1")
+surface_material_override/5 = ExtResource("mat_2")
+surface_material_override/6 = ExtResource("mat_2")
+surface_material_override/7 = ExtResource("mat_2")
+surface_material_override/8 = ExtResource("mat_2")
+surface_material_override/9 = ExtResource("mat_2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.665, 0)
+shape = SubResource("body_shape")

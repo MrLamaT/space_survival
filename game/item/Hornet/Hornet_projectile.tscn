@@ -14,6 +14,10 @@ fill_from = Vector2(0.5, 0.5)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_iexmd"]
 
+[sub_resource type="Curve" id="Curve_dq040"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.35), 0.0, 0.0, 0, 0]
+point_count = 2
+
 [node name="HornetProjectile" type="Node3D" unique_id=1211004102]
 script = ExtResource("1_qtogm")
 
@@ -32,5 +36,15 @@ collision_mask = 22
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1064732246]
 shape = SubResource("SphereShape3D_iexmd")
+
+[node name="Trail3D" type="Trail3D" parent="." unique_id=2033240575]
+transform = Transform3D(1.0000002, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0)
+custom_aabb = AABB(-0.025, -0.025, -0.025, 0.05, 0.05, 0.05)
+emitting = false
+lifetime = 0.05
+width = 0.025
+width_curve = SubResource("Curve_dq040")
+color = Color(0.54509807, 0.44313726, 0.14901961, 1)
+min_section_length = 0.05
 
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

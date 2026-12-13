@@ -28,6 +28,14 @@ const RANDOM_ENEMIES_BY_AURA = {
 	1: ["spark", "infantryman"]
 }
 const PROPS = {
+	"hide cupboard": "res://game/prop/hide_cupboard.tscn",
+	"specimen": "res://game/prop/specimen.tscn",
+	"weapons rack": "res://game/prop/weapons_rack.tscn",
+	"pump": "res://game/prop/pump.tscn",
+	"cylinder": "res://game/prop/cylinder.tscn",
+	"washer": "res://game/prop/washer.tscn",
+	"fridge": "res://game/prop/fridge.tscn",
+	"nightstand": "res://game/prop/nightstand.tscn",
 	"barrel": "res://game/prop/barrel.tscn",
 	"bed": "res://game/prop/bed.tscn",
 	"sofa 1": "res://game/prop/sofa.tscn",

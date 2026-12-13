@@ -60,7 +60,6 @@
 [ext_resource type="Texture2D" uid="uid://cs7g8jl11tc48" path="res://assets/textures/grass.png" id="43_l5m7m"]
 [ext_resource type="Texture2D" uid="uid://bd832m7qavblv" path="res://assets/textures/grid.png" id="44_neoys"]
 [ext_resource type="Texture2D" uid="uid://c2l7vw6lkc1tx" path="res://assets/icon/prop/HpBoost.png" id="45_itu7d"]
-[ext_resource type="Texture2D" path="res://assets/icon/prop/shirt_rack.png" id="Texture_shirt_rack"]
 [ext_resource type="Texture2D" uid="uid://d3ci5vnfgnyw1" path="res://assets/icon/Eanim2.png" id="46_0xjbb"]
 [ext_resource type="Texture2D" uid="uid://c56dbv80c06rm" path="res://assets/icon/prop/HpBoost2.png" id="46_6bg5j"]
 [ext_resource type="Texture2D" uid="uid://caoe8eleslsc5" path="res://assets/icon/prop/watermelon.png" id="47_l5m7m"]
@@ -88,6 +87,7 @@
 [ext_resource type="Texture2D" uid="uid://b3cfn606itdpf" path="res://assets/icon/LogoDeath.png" id="67_5txe2"]
 [ext_resource type="Texture2D" uid="uid://c3dbaab2abk15" path="res://assets/textures/log.png" id="70_1nudv"]
 [ext_resource type="Texture2D" uid="uid://co6ecqt6apyxp" path="res://assets/textures/standard.png" id="70_h60il"]
+[ext_resource type="Texture2D" path="res://assets/icon/prop/pump.png" id="Texture_pump"]
 [ext_resource type="Texture2D" uid="uid://dox2ci0feosea" path="res://assets/textures/mud.png" id="72_8hluu"]
 [ext_resource type="Texture2D" uid="uid://biffdq8qjv8cd" path="res://assets/textures/stone.png" id="74_oqsr2"]
 [ext_resource type="Texture2D" uid="uid://bs3fspea7u816" path="res://assets/textures/snow.png" id="75_4bj0e"]
@@ -102,9 +102,13 @@
 [ext_resource type="Texture2D" uid="uid://crxjai2b6hea8" path="res://assets/textures/lava.png" id="83_4bj0e"]
 [ext_resource type="Texture2D" uid="uid://bt8o2xrg7gjg0" path="res://assets/icon/select.png" id="85_h60il"]
 [ext_resource type="Texture2D" uid="uid://1mae48vnw6v6" path="res://assets/icon/prop/arcade_machine.png" id="Texture_arcade_machine"]
+[ext_resource type="Texture2D" uid="uid://hdptoob7omu2" path="res://assets/icon/prop/hide_cupboard.png" id="Texture_hide_cupboard"]
 [ext_resource type="Texture2D" uid="uid://b3tqj02emqwwq" path="res://assets/flora/peacock.png" id="Texture_poison_mushroom"]
 [ext_resource type="Texture2D" uid="uid://cr5ul5pdj6va4" path="res://assets/flora/vomitMushroom.png" id="Texture_radioactive_mushroom"]
+[ext_resource type="Texture2D" uid="uid://cum7iovqqx3sm" path="res://assets/icon/prop/shirt_rack.png" id="Texture_shirt_rack"]
+[ext_resource type="Texture2D" uid="uid://dbjlxo8xv1jds" path="res://assets/icon/prop/specimen.png" id="Texture_specimen"]
 [ext_resource type="Texture2D" uid="uid://djb61wcg30deb" path="res://assets/icon/prop/vending_machine.png" id="Texture_vending_machine"]
+[ext_resource type="Texture2D" uid="uid://u13m1wf8vi17" path="res://assets/icon/prop/weapons_rack.png" id="Texture_weapons_rack"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_do17e"]
 bg_color = Color(0, 0, 0, 0.5882353)
@@ -829,10 +833,66 @@ img = ExtResource("Texture_vending_machine")
 type = "props"
 target_node = NodePath("../../../../..")
 
-[node name="ShirtRackCard" parent="Panel/ScrollContainer/VBoxContainer/GridContainer6" node_paths=PackedStringArray("target_node") instance=ExtResource("2_2pp8e")]
+[node name="ShirtRackCard" parent="Panel/ScrollContainer/VBoxContainer/GridContainer6" unique_id=230736595 node_paths=PackedStringArray("target_node") instance=ExtResource("2_2pp8e")]
 layout_mode = 2
 text = "shirt rack"
 img = ExtResource("Texture_shirt_rack")
+type = "props"
+target_node = NodePath("../../../../..")
+
+[node name="hide_cupboard" parent="Panel/ScrollContainer/VBoxContainer/GridContainer6" unique_id=2053535877 node_paths=PackedStringArray("target_node") instance=ExtResource("2_2pp8e")]
+layout_mode = 2
+text = "hide cupboard"
+img = ExtResource("Texture_hide_cupboard")
+type = "props"
+target_node = NodePath("../../../../..")
+
+[node name="specimen" parent="Panel/ScrollContainer/VBoxContainer/GridContainer6" unique_id=505585376 node_paths=PackedStringArray("target_node") instance=ExtResource("2_2pp8e")]
+layout_mode = 2
+text = "specimen"
+img = ExtResource("Texture_specimen")
+type = "props"
+target_node = NodePath("../../../../..")
+
+[node name="weapons rack" parent="Panel/ScrollContainer/VBoxContainer/GridContainer6" unique_id=1942743456 node_paths=PackedStringArray("target_node") instance=ExtResource("2_2pp8e")]
+layout_mode = 2
+text = "weapons rack"
+img = ExtResource("Texture_weapons_rack")
+type = "props"
+target_node = NodePath("../../../../..")
+
+[node name="pump" parent="Panel/ScrollContainer/VBoxContainer/GridContainer6" unique_id=10400498 node_paths=PackedStringArray("target_node") instance=ExtResource("2_2pp8e")]
+layout_mode = 2
+text = "pump"
+img = ExtResource("Texture_pump")
+type = "props"
+target_node = NodePath("../../../../..")
+
+[node name="Imported_cylinder" parent="Panel/ScrollContainer/VBoxContainer/GridContainer6" unique_id=1087765452 node_paths=PackedStringArray("target_node") instance=ExtResource("2_2pp8e")]
+layout_mode = 2
+text = "cylinder"
+img = ExtResource("70_h60il")
+type = "props"
+target_node = NodePath("../../../../..")
+
+[node name="Imported_washer" parent="Panel/ScrollContainer/VBoxContainer/GridContainer6" unique_id=189639547 node_paths=PackedStringArray("target_node") instance=ExtResource("2_2pp8e")]
+layout_mode = 2
+text = "washer"
+img = ExtResource("70_h60il")
+type = "props"
+target_node = NodePath("../../../../..")
+
+[node name="Imported_fridge" parent="Panel/ScrollContainer/VBoxContainer/GridContainer6" unique_id=1042768373 node_paths=PackedStringArray("target_node") instance=ExtResource("2_2pp8e")]
+layout_mode = 2
+text = "fridge"
+img = ExtResource("70_h60il")
+type = "props"
+target_node = NodePath("../../../../..")
+
+[node name="Imported_nightstand" parent="Panel/ScrollContainer/VBoxContainer/GridContainer6" unique_id=2034511241 node_paths=PackedStringArray("target_node") instance=ExtResource("2_2pp8e")]
+layout_mode = 2
+text = "nightstand"
+img = ExtResource("70_h60il")
 type = "props"
 target_node = NodePath("../../../../..")
 

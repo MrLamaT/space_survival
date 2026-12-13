@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://bxpfilikj1snq"]
+
+[ext_resource type="Material" uid="uid://b13woidexe2me" path="res://assets/material/grid.tres" id="mat_1"]
+[ext_resource type="Material" uid="uid://blwlp10ju341k" path="res://assets/material/roof.tres" id="mat_3"]
+[ext_resource type="ArrayMesh" uid="uid://bd55ej37hv1ku" path="res://assets/models/specimen.obj" id="model"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yjyao"]
+albedo_color = Color(0.66, 0.21186, 0.019799981, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ttly1"]
+albedo_color = Color(0.9019608, 0.89411765, 0.8745098, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q1pup"]
+albedo_color = Color(0.06700002, 0.67, 0.67, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_33nu7"]
+albedo_color = Color(0.258, 0.36, 0.053999994, 1)
+
+[sub_resource type="BoxShape3D" id="body_shape"]
+size = Vector3(2.94, 3.15, 1.1025)
+
+[node name="specimen" type="RigidBody3D" unique_id=860077345 groups=["prop"]]
+collision_layer = 4
+collision_mask = 7
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=519422338]
+transform = Transform3D(1.75, 0, 0, 0, 1.75, 0, 0, 0, 1.75, 0, -0.035, 0.00875)
+mesh = ExtResource("model")
+surface_material_override/0 = ExtResource("mat_1")
+surface_material_override/1 = ExtResource("mat_3")
+surface_material_override/2 = SubResource("StandardMaterial3D_yjyao")
+surface_material_override/3 = SubResource("StandardMaterial3D_ttly1")
+surface_material_override/4 = SubResource("StandardMaterial3D_q1pup")
+surface_material_override/5 = SubResource("StandardMaterial3D_33nu7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1508257553]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.575, 0)
+shape = SubResource("body_shape")
