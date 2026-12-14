@@ -2,9 +2,18 @@
 
 [ext_resource type="Script" uid="uid://c1rm15pa0qodi" path="res://game/portal/portal.gd" id="1_6pdco"]
 [ext_resource type="ArrayMesh" uid="uid://brkbb48ta4nkm" path="res://assets/models/Cube.obj" id="2_8l8m4"]
+[ext_resource type="AudioStream" uid="uid://buol0avt3ojce" path="res://assets/sound/ost/theme.mp3" id="6_puixr"]
+[ext_resource type="AudioStream" uid="uid://cn4ebpiyuf6j8" path="res://assets/sound/ost/theme_combat.mp3" id="7_mtllt"]
 [ext_resource type="PackedScene" uid="uid://dod24ouleti6" path="res://game/decoration/PC1.tscn" id="8_syhg2"]
 [ext_resource type="Texture2D" uid="uid://qqhtat72gma3" path="res://assets/portrait.png" id="10_bguse"]
 [ext_resource type="Texture2D" uid="uid://ccpmoysk2fpo8" path="res://assets/textures/ventilationDoor.png" id="12_4ie0m"]
+
+[sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_4rxj5"]
+stream_count = 2
+stream_0/stream = ExtResource("6_puixr")
+stream_0/volume = -20.0
+stream_1/stream = ExtResource("7_mtllt")
+stream_1/volume = -20.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7oivt"]
 albedo_color = Color(0.40784314, 0.40784314, 0.40784314, 1)
@@ -39,10 +48,14 @@ uv1_triplanar = true
 [sub_resource type="BoxMesh" id="BoxMesh_mqc6g"]
 material = SubResource("StandardMaterial3D_w52mc")
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_puixr"]
+size = Vector3(5, 3, 5)
+
 [node name="portal" type="StaticBody3D" unique_id=2061914237 groups=["portal"]]
 collision_layer = 4
 collision_mask = 3
 script = ExtResource("1_6pdco")
+ost_theme = SubResource("AudioStreamSynchronized_4rxj5")
 
 [node name="Cube" type="MeshInstance3D" parent="." unique_id=1311910108]
 transform = Transform3D(0.25, 0, 0, 0, 1, 0, 0, 0, 0.25, 2.5, 0, 2.5)
@@ -120,3 +133,13 @@ transform = Transform3D(-0.5, 0, -7.54979e-08, 0, 0.5, 0, 7.54979e-08, 0, -0.5, 
 cast_shadow = 0
 mesh = SubResource("BoxMesh_mqc6g")
 skeleton = NodePath("../..")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1204570825]
+collision_layer = 4
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1541194566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_puixr")
+
+[connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]
