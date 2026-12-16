@@ -1,34 +1,24 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dat3l4pmdfy6"]
 
-[ext_resource type="ArrayMesh" path="res://assets/models/washer.obj" id="model"]
-[ext_resource type="Material" path="res://assets/material/ceramics.tres" id="mat_0"]
-[ext_resource type="Material" path="res://assets/material/roof.tres" id="mat_1"]
+[ext_resource type="Material" uid="uid://dvo6ehb3isl83" path="res://assets/material/ceramics.tres" id="mat_0"]
+[ext_resource type="ArrayMesh" uid="uid://0hcuownnieuy" path="res://assets/models/washer.obj" id="model"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cx2rm"]
+albedo_color = Color(0, 0, 0, 1)
 
 [sub_resource type="BoxShape3D" id="body_shape"]
 size = Vector3(1.52, 2.205, 1.378)
 
-[node name="washer" type="RigidBody3D" groups=["prop"]]
+[node name="washer" type="RigidBody3D" unique_id=1509694895 groups=["prop"]]
 collision_layer = 4
 collision_mask = 7
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-position = Vector3(-0, 0.01, -0.049)
-scale = Vector3(2.0, 2.0, 2.0)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=871869789]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0.01, -0.049)
 mesh = ExtResource("model")
 surface_material_override/0 = ExtResource("mat_0")
-surface_material_override/1 = ExtResource("mat_0")
-surface_material_override/2 = ExtResource("mat_0")
-surface_material_override/3 = ExtResource("mat_1")
-surface_material_override/4 = ExtResource("mat_1")
-surface_material_override/5 = ExtResource("mat_1")
-surface_material_override/6 = ExtResource("mat_1")
-surface_material_override/7 = ExtResource("mat_1")
-surface_material_override/8 = ExtResource("mat_1")
-surface_material_override/9 = ExtResource("mat_1")
-surface_material_override/10 = ExtResource("mat_1")
-surface_material_override/11 = ExtResource("mat_1")
-surface_material_override/12 = ExtResource("mat_1")
+surface_material_override/1 = SubResource("StandardMaterial3D_cx2rm")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-position = Vector3(0, 1.1025, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=963522196]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1025, 0)
 shape = SubResource("body_shape")

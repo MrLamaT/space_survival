@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://b3rxfbmsi1qv2"]
 
 [ext_resource type="Material" uid="uid://ced3fp744ebje" path="res://assets/material/sercilist.tres" id="1_43tgj"]
-[ext_resource type="Script" uid="uid://xgcu807uk3i" path="res://game/prop/workbench.gd" id="1_dyhft"]
 [ext_resource type="ArrayMesh" uid="uid://dtgek7at35yfh" path="res://assets/models/workbench.obj" id="1_fjeg7"]
 [ext_resource type="Texture2D" uid="uid://bxj2sw3re86dx" path="res://assets/icon/citadelFlow.png" id="1_l7xkg"]
 [ext_resource type="Shader" uid="uid://cylo07nm4bmaj" path="res://assets/shaders/force_field.gdshader" id="3_s502k"]
@@ -14,10 +13,6 @@ size = Vector3(2, 2, 2)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p15nw"]
 shading_mode = 0
 albedo_color = Color(0, 0, 0, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_layxe"]
-material = SubResource("StandardMaterial3D_p15nw")
-size = Vector3(1, 0.1, 1.8)
 
 [sub_resource type="BoxMesh" id="BoxMesh_dyhft"]
 material = SubResource("StandardMaterial3D_p15nw")
@@ -46,10 +41,9 @@ shader_parameter/scanline_frequency = 0.5
 shader_parameter/scanline_width = 0.1
 shader_parameter/scanline_intensity = 0.35
 
-[node name="workbench" type="RigidBody3D" unique_id=285561631 groups=["interactive_objects", "prop"]]
+[node name="workbench" type="RigidBody3D" unique_id=285561631 groups=["prop"]]
 collision_layer = 4
 collision_mask = 7
-script = ExtResource("1_dyhft")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=104432087]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -68,32 +62,24 @@ texture = ExtResource("1_l7xkg")
 
 [node name="Node3D" type="Node3D" parent="." unique_id=1346090347]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D" unique_id=1624778610]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37336525, 0.7709949, 0)
-mesh = SubResource("BoxMesh_layxe")
-skeleton = NodePath("")
-
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="Node3D" unique_id=127050778]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D" unique_id=127050778]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4267652, 0.377, 0.89)
 mesh = SubResource("BoxMesh_dyhft")
 skeleton = NodePath("")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Node3D" unique_id=503334991]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37336525, 0.7709949, 0)
-visible = false
 mesh = SubResource("BoxMesh_2ghme")
 skeleton = NodePath("")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Node3D" unique_id=1309092426]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.5, 1.25, 0)
-visible = false
 omni_range = 10.0
 
 [node name="CSGCombiner3D" type="CSGCombiner3D" parent="Node3D" unique_id=1602403944]
 
 [node name="box" type="CSGBox3D" parent="Node3D/CSGCombiner3D" unique_id=1428222230 groups=["wall"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.437, 1.19, 0)
-visible = false
 size = Vector3(0.9, 1.5, 1.8)
 material = SubResource("ShaderMaterial_pdxuu")
 

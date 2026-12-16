@@ -46,6 +46,8 @@ const PROPS = {
 	"shower": "res://game/prop/shower.tscn",
 	"balloon": "res://game/prop/balloon.tscn",
 	"workbench": "res://game/prop/workbench.tscn",
+	"bookshelf": "res://game/prop/bookshelf_big.tscn",
+	"terminal workbench": "res://game/prop/terminal_workbench.tscn",
 	"spring": "res://game/prop/spring.tscn",
 	"tree 1": "res://game/prop/tree.tscn",
 	"tree 2": "res://game/prop/tree2.tscn",

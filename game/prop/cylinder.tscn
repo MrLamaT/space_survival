@@ -1,33 +1,29 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://br67oag4puyer"]
 
-[ext_resource type="ArrayMesh" path="res://assets/models/cylinder.obj" id="model"]
-[ext_resource type="Material" path="res://assets/material/grid.tres" id="mat_0"]
-[ext_resource type="Material" path="res://assets/material/roof.tres" id="mat_1"]
-[ext_resource type="Material" path="res://assets/material/turquoise_planks.tres" id="mat_2"]
+[ext_resource type="Material" uid="uid://b13woidexe2me" path="res://assets/material/grid.tres" id="mat_0"]
+[ext_resource type="ArrayMesh" uid="uid://cqdwq27yjbtqa" path="res://assets/models/cylinder.obj" id="model"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xyvj6"]
+albedo_color = Color(0.05490196, 0.34117648, 0.6117647, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lsqmr"]
+albedo_color = Color(0, 0, 0, 1)
 
 [sub_resource type="CylinderShape3D" id="body_shape"]
 height = 2.485
 radius = 0.3675
 
-[node name="cylinder" type="RigidBody3D" groups=["prop"]]
+[node name="cylinder" type="RigidBody3D" unique_id=2011429234 groups=["prop"]]
 collision_layer = 4
 collision_mask = 7
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-position = Vector3(-0, -0.105, -0)
-scale = Vector3(1.75, 1.75, 1.75)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1925672674]
+transform = Transform3D(1.75, 0, 0, 0, 1.75, 0, 0, 0, 1.75, 0, -0.105, 0)
 mesh = ExtResource("model")
-surface_material_override/0 = ExtResource("mat_2")
-surface_material_override/1 = ExtResource("mat_1")
-surface_material_override/2 = ExtResource("mat_1")
-surface_material_override/3 = ExtResource("mat_2")
-surface_material_override/4 = ExtResource("mat_2")
-surface_material_override/5 = ExtResource("mat_0")
-surface_material_override/6 = ExtResource("mat_0")
-surface_material_override/7 = ExtResource("mat_0")
-surface_material_override/8 = ExtResource("mat_0")
-surface_material_override/9 = ExtResource("mat_0")
+surface_material_override/0 = SubResource("StandardMaterial3D_xyvj6")
+surface_material_override/1 = SubResource("StandardMaterial3D_lsqmr")
+surface_material_override/2 = ExtResource("mat_0")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-position = Vector3(0, 1.2425, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=653269423]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2425, 0)
 shape = SubResource("body_shape")

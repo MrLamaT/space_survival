@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://bv57c226fvkio"]
+
+[ext_resource type="ArrayMesh" uid="uid://cygmojv4accyf" path="res://assets/models/terminal_workbench.obj" id="1_model"]
+[ext_resource type="Script" uid="uid://xgcu807uk3i" path="res://game/prop/workbench.gd" id="1_tssim"]
+[ext_resource type="Material" uid="uid://ced3fp744ebje" path="res://assets/material/sercilist.tres" id="3_cabinet"]
+[ext_resource type="Texture2D" uid="uid://ccpmoysk2fpo8" path="res://assets/textures/ventilationDoor.png" id="4_l8ttv"]
+[ext_resource type="Texture2D" uid="uid://bxj2sw3re86dx" path="res://assets/icon/citadelFlow.png" id="8_emblem"]
+[ext_resource type="Shader" uid="uid://cylo07nm4bmaj" path="res://assets/shaders/force_field.gdshader" id="9_tssim"]
+[ext_resource type="Texture2D" uid="uid://bbf2tymhi67xo" path="res://assets/hexagon_grid.png" id="10_5ju3h"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_body"]
+size = Vector3(0.98, 2.1, 0.68)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6rp8d"]
+albedo_texture = ExtResource("4_l8ttv")
+uv1_scale = Vector3(0.25, 0.15, 0.25)
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5ju3h"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tssim"]
+albedo_color = Color(0.19607843, 0.19607843, 0.19607843, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ih0nb"]
+render_priority = 0
+shader = ExtResource("9_tssim")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/pattern_scroll_speed = 0.025
+shader_parameter/pattern_uv_scale = Vector2(1, 1)
+shader_parameter/pattern_texture = ExtResource("10_5ju3h")
+shader_parameter/fresnel_power = 8.0
+shader_parameter/edge_intensity = 2.0
+shader_parameter/center_intensity = 0.1
+shader_parameter/pulsing_strength = 0.355
+shader_parameter/pulsing_speed = 0.0
+shader_parameter/scanline_frequency = 0.5
+shader_parameter/scanline_width = 0.1
+shader_parameter/scanline_intensity = 0.35
+
+[node name="TerminalWorkbench" type="RigidBody3D" unique_id=253819433 groups=["interactive_objects", "prop"]]
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("1_tssim")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=925419445]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+shape = SubResource("BoxShape3D_body")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=45262753]
+mesh = ExtResource("1_model")
+surface_material_override/0 = ExtResource("3_cabinet")
+surface_material_override/1 = SubResource("StandardMaterial3D_6rp8d")
+surface_material_override/2 = SubResource("StandardMaterial3D_5ju3h")
+surface_material_override/3 = SubResource("StandardMaterial3D_tssim")
+surface_material_override/4 = SubResource("StandardMaterial3D_tssim")
+surface_material_override/5 = SubResource("StandardMaterial3D_tssim")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1040091369]
+transform = Transform3D(-2.1855695e-07, 0, 0.169, 0, 5, 0, -5, 0, -7.3872246e-09, 0.48, 0.425, 0)
+shaded = true
+texture_filter = 0
+texture = ExtResource("8_emblem")
+
+[node name="Sprite3D2" type="Sprite3D" parent="." unique_id=2021302705]
+transform = Transform3D(-2.1855695e-07, 0, -0.169, 0, 5, 0, 5, 0, -7.3872246e-09, -0.48, 0.425, 0)
+shaded = true
+texture_filter = 0
+texture = ExtResource("8_emblem")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=2076417815]
+
+[node name="ChamberLight" type="OmniLight3D" parent="Node3D" unique_id=1098826610]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.639, 0.12)
+visible = false
+light_energy = 0.42
+omni_range = 0.48
+
+[node name="ChamberLight2" type="OmniLight3D" parent="Node3D" unique_id=1146698902]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6389999, 0.5624545)
+light_energy = 0.1
+omni_range = 1.0764889
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="Node3D" unique_id=796248905]
+
+[node name="box" type="CSGBox3D" parent="Node3D/CSGCombiner3D" unique_id=1291850505 groups=["wall"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.01)
+visible = false
+size = Vector3(0.9, 0.9, 0.5)
+material = SubResource("ShaderMaterial_ih0nb")
+
+[node name="Sprite3D" type="Sprite3D" parent="Node3D" unique_id=1106258977]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 0.625, 0, 1.54, 0.272)
+visible = false
+texture_filter = 0
+texture = ExtResource("8_emblem")

@@ -72,6 +72,7 @@
 [ext_resource type="Texture2D" uid="uid://cln0kd0pfs6go" path="res://assets/icon/prop/beachball.png" id="50_jk6ju"]
 [ext_resource type="Texture2D" uid="uid://dlyogfksb47ei" path="res://assets/textures/cobblestone.png" id="51_csqvi"]
 [ext_resource type="Texture2D" uid="uid://bbmgd8elw5a28" path="res://assets/level/planet00.png" id="51_v7lph"]
+[ext_resource type="Texture2D" uid="uid://g3q4xmgr8qj7" path="res://assets/icon/prop/terminal_workbench.png" id="56_jexxs"]
 [ext_resource type="Texture2D" uid="uid://lt1nu8xyef00" path="res://assets/level/planetFlat.png" id="56_xnmou"]
 [ext_resource type="Texture2D" uid="uid://datw5qxkhsoyi" path="res://assets/textures/boundaryMesh.png" id="57_jk6ju"]
 [ext_resource type="Texture2D" uid="uid://562f1kinp4yi" path="res://assets/textures/wallpaper1.png" id="58_fw3wd"]
@@ -85,10 +86,13 @@
 [ext_resource type="Texture2D" uid="uid://c6txv2ne4cc7y" path="res://assets/icon/prop/StreetLamp.png" id="63_qrwqw"]
 [ext_resource type="Texture2D" uid="uid://bc8km00407rxy" path="res://assets/icon/shield.png" id="66_63tcv"]
 [ext_resource type="Texture2D" uid="uid://b3cfn606itdpf" path="res://assets/icon/LogoDeath.png" id="67_5txe2"]
+[ext_resource type="Texture2D" uid="uid://byrr71bodgxfb" path="res://assets/icon/prop/cylinder.png" id="69_bh0vo"]
 [ext_resource type="Texture2D" uid="uid://c3dbaab2abk15" path="res://assets/textures/log.png" id="70_1nudv"]
+[ext_resource type="Texture2D" uid="uid://liatfq53jyp0" path="res://assets/icon/prop/washer.png" id="70_b8fyw"]
 [ext_resource type="Texture2D" uid="uid://co6ecqt6apyxp" path="res://assets/textures/standard.png" id="70_h60il"]
-[ext_resource type="Texture2D" path="res://assets/icon/prop/pump.png" id="Texture_pump"]
+[ext_resource type="Texture2D" uid="uid://d1l0iokengm8n" path="res://assets/icon/prop/fridge.png" id="71_jidk2"]
 [ext_resource type="Texture2D" uid="uid://dox2ci0feosea" path="res://assets/textures/mud.png" id="72_8hluu"]
+[ext_resource type="Texture2D" uid="uid://dkherxog0y5d" path="res://assets/icon/prop/nightstand.png" id="72_fhj7r"]
 [ext_resource type="Texture2D" uid="uid://biffdq8qjv8cd" path="res://assets/textures/stone.png" id="74_oqsr2"]
 [ext_resource type="Texture2D" uid="uid://bs3fspea7u816" path="res://assets/textures/snow.png" id="75_4bj0e"]
 [ext_resource type="Texture2D" uid="uid://cmrw6a538ldjv" path="res://assets/textures/packed_mud.png" id="75_a3g2r"]
@@ -104,6 +108,7 @@
 [ext_resource type="Texture2D" uid="uid://1mae48vnw6v6" path="res://assets/icon/prop/arcade_machine.png" id="Texture_arcade_machine"]
 [ext_resource type="Texture2D" uid="uid://hdptoob7omu2" path="res://assets/icon/prop/hide_cupboard.png" id="Texture_hide_cupboard"]
 [ext_resource type="Texture2D" uid="uid://b3tqj02emqwwq" path="res://assets/flora/peacock.png" id="Texture_poison_mushroom"]
+[ext_resource type="Texture2D" uid="uid://cbq5tfswg121f" path="res://assets/icon/prop/pump.png" id="Texture_pump"]
 [ext_resource type="Texture2D" uid="uid://cr5ul5pdj6va4" path="res://assets/flora/vomitMushroom.png" id="Texture_radioactive_mushroom"]
 [ext_resource type="Texture2D" uid="uid://cum7iovqqx3sm" path="res://assets/icon/prop/shirt_rack.png" id="Texture_shirt_rack"]
 [ext_resource type="Texture2D" uid="uid://dbjlxo8xv1jds" path="res://assets/icon/prop/specimen.png" id="Texture_specimen"]
@@ -749,6 +754,20 @@ img = ExtResource("49_r5g20")
 type = "props"
 target_node = NodePath("../../../../..")
 
+[node name="washer" parent="Panel/ScrollContainer/VBoxContainer/GridContainer6" unique_id=189639547 node_paths=PackedStringArray("target_node") instance=ExtResource("2_2pp8e")]
+layout_mode = 2
+text = "washer"
+img = ExtResource("70_b8fyw")
+type = "props"
+target_node = NodePath("../../../../..")
+
+[node name="fridge" parent="Panel/ScrollContainer/VBoxContainer/GridContainer6" unique_id=1042768373 node_paths=PackedStringArray("target_node") instance=ExtResource("2_2pp8e")]
+layout_mode = 2
+text = "fridge"
+img = ExtResource("71_jidk2")
+type = "props"
+target_node = NodePath("../../../../..")
+
 [node name="card7" parent="Panel/ScrollContainer/VBoxContainer/GridContainer6" unique_id=523525659 node_paths=PackedStringArray("target_node") instance=ExtResource("2_2pp8e")]
 layout_mode = 2
 text = "balloon"
@@ -760,6 +779,20 @@ target_node = NodePath("../../../../..")
 layout_mode = 2
 text = "workbench"
 img = ExtResource("39_2xvln")
+type = "props"
+target_node = NodePath("../../../../..")
+
+[node name="TerminalWorkbenchCard" parent="Panel/ScrollContainer/VBoxContainer/GridContainer6" unique_id=876416909 node_paths=PackedStringArray("target_node") instance=ExtResource("2_2pp8e")]
+layout_mode = 2
+text = "terminal workbench"
+img = ExtResource("56_jexxs")
+type = "props"
+target_node = NodePath("../../../../..")
+
+[node name="BookshelfBigCard" parent="Panel/ScrollContainer/VBoxContainer/GridContainer6" unique_id=2003852570 node_paths=PackedStringArray("target_node") instance=ExtResource("2_2pp8e")]
+layout_mode = 2
+text = "bookshelf"
+img = ExtResource("70_h60il")
 type = "props"
 target_node = NodePath("../../../../..")
 
@@ -868,31 +901,17 @@ img = ExtResource("Texture_pump")
 type = "props"
 target_node = NodePath("../../../../..")
 
-[node name="Imported_cylinder" parent="Panel/ScrollContainer/VBoxContainer/GridContainer6" unique_id=1087765452 node_paths=PackedStringArray("target_node") instance=ExtResource("2_2pp8e")]
+[node name="cylinder" parent="Panel/ScrollContainer/VBoxContainer/GridContainer6" unique_id=1087765452 node_paths=PackedStringArray("target_node") instance=ExtResource("2_2pp8e")]
 layout_mode = 2
 text = "cylinder"
-img = ExtResource("70_h60il")
+img = ExtResource("69_bh0vo")
 type = "props"
 target_node = NodePath("../../../../..")
 
-[node name="Imported_washer" parent="Panel/ScrollContainer/VBoxContainer/GridContainer6" unique_id=189639547 node_paths=PackedStringArray("target_node") instance=ExtResource("2_2pp8e")]
-layout_mode = 2
-text = "washer"
-img = ExtResource("70_h60il")
-type = "props"
-target_node = NodePath("../../../../..")
-
-[node name="Imported_fridge" parent="Panel/ScrollContainer/VBoxContainer/GridContainer6" unique_id=1042768373 node_paths=PackedStringArray("target_node") instance=ExtResource("2_2pp8e")]
-layout_mode = 2
-text = "fridge"
-img = ExtResource("70_h60il")
-type = "props"
-target_node = NodePath("../../../../..")
-
-[node name="Imported_nightstand" parent="Panel/ScrollContainer/VBoxContainer/GridContainer6" unique_id=2034511241 node_paths=PackedStringArray("target_node") instance=ExtResource("2_2pp8e")]
+[node name="nightstand" parent="Panel/ScrollContainer/VBoxContainer/GridContainer6" unique_id=2034511241 node_paths=PackedStringArray("target_node") instance=ExtResource("2_2pp8e")]
 layout_mode = 2
 text = "nightstand"
-img = ExtResource("70_h60il")
+img = ExtResource("72_fhj7r")
 type = "props"
 target_node = NodePath("../../../../..")
 

@@ -13,12 +13,16 @@ func teleport_contents() -> void:
 	Global.game_settings["checkpoint"] = player.global_position
 
 func _on_area_3d_body_exited(body: Node3D) -> void:
-	if not body.is_in_group(&"player") or ost_theme == null:
+	if body.is_in_group(&"player") and ost_theme != null:
+		_start_level_ost.call_deferred()
+
+func _start_level_ost() -> void:
+	if not is_inside_tree() or is_queued_for_deletion():
 		return
 	var level := get_tree().current_scene
-	if level == null or not level.is_ancestor_of(self):
+	if level == null or level.is_queued_for_deletion():
 		return
-	if level.has_node("LevelOST"):
+	if not level.is_ancestor_of(self) or level.has_node("LevelOST"):
 		return
 	var ost = LEVEL_OST_SCRIPT.new()
 	ost.name = "LevelOST"
@@ -27,4 +31,7 @@ func _on_area_3d_body_exited(body: Node3D) -> void:
 	ost.calm_fade_seconds = calm_fade_seconds
 	ost.add_to_group(&"music")
 	level.add_child(ost)
+	if not ost.is_inside_tree():
+		ost.free()
+		return
 	ost.start_ost(ost_theme)

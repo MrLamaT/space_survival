@@ -4,9 +4,8 @@
 [ext_resource type="ArrayMesh" uid="uid://brkbb48ta4nkm" path="res://assets/models/Cube.obj" id="2_8l8m4"]
 [ext_resource type="AudioStream" uid="uid://c55h7e05fekur" path="res://assets/sound/ost/theme.wav" id="2_puixr"]
 [ext_resource type="AudioStream" uid="uid://io0hes71hhk1" path="res://assets/sound/ost/theme_combat.wav" id="3_mtllt"]
-[ext_resource type="PackedScene" uid="uid://dod24ouleti6" path="res://game/decoration/PC1.tscn" id="8_syhg2"]
+[ext_resource type="PackedScene" uid="uid://bv57c226fvkio" path="res://game/prop/terminal_workbench.tscn" id="6_18qk7"]
 [ext_resource type="Texture2D" uid="uid://qqhtat72gma3" path="res://assets/portrait.png" id="10_bguse"]
-[ext_resource type="Texture2D" uid="uid://ccpmoysk2fpo8" path="res://assets/textures/ventilationDoor.png" id="12_4ie0m"]
 
 [sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_4rxj5"]
 stream_count = 2
@@ -24,20 +23,8 @@ shading_mode = 0
 
 [sub_resource type="BoxMesh" id="BoxMesh_4ie0m"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6kdil"]
-albedo_texture = ExtResource("12_4ie0m")
-uv1_scale = Vector3(3, 2, 3)
-texture_filter = 0
-
-[sub_resource type="BoxMesh" id="BoxMesh_we58f"]
-material = SubResource("StandardMaterial3D_6kdil")
-size = Vector3(1, 2, 1)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_6kdil"]
 size = Vector3(1, 4.059784, 1)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_we58f"]
-size = Vector3(1, 2, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w52mc"]
 shading_mode = 0
@@ -100,15 +87,11 @@ material_override = SubResource("StandardMaterial3D_18qk7")
 mesh = SubResource("BoxMesh_4ie0m")
 skeleton = NodePath("../../Cube")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1635954676]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1, 0)
-mesh = SubResource("BoxMesh_we58f")
-
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2068785459]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 1.9842072, -2.5)
 shape = SubResource("BoxShape3D_6kdil")
 
-[node name="CollisionShape3D5" type="CollisionShape3D" parent="." unique_id=938356620]
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="." unique_id=938356620]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 1.757, 2.5)
 shape = SubResource("BoxShape3D_6kdil")
 
@@ -120,16 +103,8 @@ shape = SubResource("BoxShape3D_6kdil")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 1.7570496, 2.5)
 shape = SubResource("BoxShape3D_6kdil")
 
-[node name="CollisionShape3D4" type="CollisionShape3D" parent="." unique_id=2055062586]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1, 0)
-shape = SubResource("BoxShape3D_we58f")
-
-[node name="PC1" parent="." unique_id=1029461300 instance=ExtResource("8_syhg2")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.6, 1.5, 0)
-nameUI = "skins"
-
 [node name="secretLama" type="MeshInstance3D" parent="." unique_id=1712991297]
-transform = Transform3D(-0.5, 0, -7.54979e-08, 0, 0.5, 0, 7.54979e-08, 0, -0.5, -3, 1, 0)
+transform = Transform3D(-0.275, 0, -4.1523847e-08, 0, 0.275, 0, 4.1523847e-08, 0, -0.275, -3, 1.5, 0)
 cast_shadow = 0
 mesh = SubResource("BoxMesh_mqc6g")
 skeleton = NodePath("../..")
@@ -141,5 +116,9 @@ collision_mask = 3
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1541194566]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 shape = SubResource("BoxShape3D_puixr")
+
+[node name="TerminalWorkbench" parent="." unique_id=253819433 instance=ExtResource("6_18qk7")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3, 0, 0)
+freeze = true
 
 [connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]
