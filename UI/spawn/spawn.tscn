@@ -106,6 +106,7 @@
 [ext_resource type="Texture2D" uid="uid://crxjai2b6hea8" path="res://assets/textures/lava.png" id="83_4bj0e"]
 [ext_resource type="Texture2D" uid="uid://bt8o2xrg7gjg0" path="res://assets/icon/select.png" id="85_h60il"]
 [ext_resource type="Texture2D" uid="uid://1mae48vnw6v6" path="res://assets/icon/prop/arcade_machine.png" id="Texture_arcade_machine"]
+[ext_resource type="Texture2D" uid="uid://bj1qddgw8ti0p" path="res://assets/icon/prop/bookshelf_big.png" id="Texture_bookshelf_big"]
 [ext_resource type="Texture2D" uid="uid://hdptoob7omu2" path="res://assets/icon/prop/hide_cupboard.png" id="Texture_hide_cupboard"]
 [ext_resource type="Texture2D" uid="uid://b3tqj02emqwwq" path="res://assets/flora/peacock.png" id="Texture_poison_mushroom"]
 [ext_resource type="Texture2D" uid="uid://cbq5tfswg121f" path="res://assets/icon/prop/pump.png" id="Texture_pump"]
@@ -789,13 +790,6 @@ img = ExtResource("56_jexxs")
 type = "props"
 target_node = NodePath("../../../../..")
 
-[node name="BookshelfBigCard" parent="Panel/ScrollContainer/VBoxContainer/GridContainer6" unique_id=2003852570 node_paths=PackedStringArray("target_node") instance=ExtResource("2_2pp8e")]
-layout_mode = 2
-text = "bookshelf"
-img = ExtResource("70_h60il")
-type = "props"
-target_node = NodePath("../../../../..")
-
 [node name="card9" parent="Panel/ScrollContainer/VBoxContainer/GridContainer6" unique_id=1183681882 node_paths=PackedStringArray("target_node") instance=ExtResource("2_2pp8e")]
 layout_mode = 2
 text = "spring"
@@ -873,10 +867,24 @@ img = ExtResource("Texture_shirt_rack")
 type = "props"
 target_node = NodePath("../../../../..")
 
+[node name="BookshelfBigCard" parent="Panel/ScrollContainer/VBoxContainer/GridContainer6" unique_id=2003852570 node_paths=PackedStringArray("target_node") instance=ExtResource("2_2pp8e")]
+layout_mode = 2
+text = "bookshelf"
+img = ExtResource("Texture_bookshelf_big")
+type = "props"
+target_node = NodePath("../../../../..")
+
 [node name="hide_cupboard" parent="Panel/ScrollContainer/VBoxContainer/GridContainer6" unique_id=2053535877 node_paths=PackedStringArray("target_node") instance=ExtResource("2_2pp8e")]
 layout_mode = 2
 text = "hide cupboard"
 img = ExtResource("Texture_hide_cupboard")
+type = "props"
+target_node = NodePath("../../../../..")
+
+[node name="nightstand" parent="Panel/ScrollContainer/VBoxContainer/GridContainer6" unique_id=2034511241 node_paths=PackedStringArray("target_node") instance=ExtResource("2_2pp8e")]
+layout_mode = 2
+text = "nightstand"
+img = ExtResource("72_fhj7r")
 type = "props"
 target_node = NodePath("../../../../..")
 
@@ -905,13 +913,6 @@ target_node = NodePath("../../../../..")
 layout_mode = 2
 text = "cylinder"
 img = ExtResource("69_bh0vo")
-type = "props"
-target_node = NodePath("../../../../..")
-
-[node name="nightstand" parent="Panel/ScrollContainer/VBoxContainer/GridContainer6" unique_id=2034511241 node_paths=PackedStringArray("target_node") instance=ExtResource("2_2pp8e")]
-layout_mode = 2
-text = "nightstand"
-img = ExtResource("72_fhj7r")
 type = "props"
 target_node = NodePath("../../../../..")
 

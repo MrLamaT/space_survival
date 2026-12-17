@@ -14,16 +14,9 @@ func _on_on_animation_finished(_anim_name: StringName) -> void:
 
 func _on_area_light_mouse_entered() -> void:
 	mouseLight = true
-	print(true)
 
 func _on_area_light_mouse_exited() -> void:
 	mouseLight = false
-	print(false)
-
-func skip_all_animations():
-	if $On.has_animation("OnSystem"):
-		$On.advance($On.get_animation("OnSystem").length)
-	_on_on_animation_finished("OnSystem")
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)

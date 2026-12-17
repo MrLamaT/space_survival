@@ -4,8 +4,11 @@ var world = Global.get_world(Global.game_settings.world)
 
 @export var env_scene: PackedScene
 @export var portal: Node3D
+## Оружие по слотам. "inv" берёт значение из сохранения, пустая строка оставляет слот как есть.
 @export var weapons: Array[String] = ["Vibro Spike", "Taser", "Breaker", "Hornet", "Impulse"]
+## Записывает позицию игрока после начальной настройки карты как точку возврата.
 @export var player_checkpoint: bool = false
+## Ниже этой мировой координаты Y игрок получает урон и возвращается к контрольной точке.
 @export var player_min_y_checkpoint: float = -5.0
 @export var spawn_panel: bool = false
 @export var earth_color: Color = Color("323f18")

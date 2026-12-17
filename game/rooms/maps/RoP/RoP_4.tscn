@@ -22,9 +22,11 @@
 [ext_resource type="PackedScene" uid="uid://bu5guigkf6xux" path="res://game/decoration/unfinished_robots.tscn" id="14_kre1g"]
 [ext_resource type="PackedScene" uid="uid://dm3440epbqcd3" path="res://game/wave/waveMarker.tscn" id="15_553gl"]
 [ext_resource type="Texture2D" uid="uid://c2w2s6pj0pau8" path="res://assets/textures/no_phantom.png" id="15_b6lpm"]
+[ext_resource type="PackedScene" uid="uid://ct50fvpmg1i2m" path="res://game/prop/weapons_rack.tscn" id="15_fjgsq"]
 [ext_resource type="PackedScene" uid="uid://d3jvjw4032h1c" path="res://game/prop/HpBoostCitadel.tscn" id="15_wm8tj"]
 [ext_resource type="PackedScene" uid="uid://dcqw41odbu4my" path="res://game/prop/сrystalCitadel.tscn" id="16_otutm"]
 [ext_resource type="PackedScene" uid="uid://bfnt2r04vbgom" path="res://game/enemy/cockroach/cockroach.tscn" id="17_fj61y"]
+[ext_resource type="PackedScene" uid="uid://bxpfilikj1snq" path="res://game/prop/specimen.tscn" id="20_3njp7"]
 [ext_resource type="PackedScene" uid="uid://d1lre76f0a5ir" path="res://game/chest/chest.tscn" id="20_x3jtn"]
 [ext_resource type="PackedScene" uid="uid://bhehku8ii1tru" path="res://game/rooms/maps/RoP/RoP_4_2.tscn" id="22_b6lpm"]
 [ext_resource type="PackedScene" uid="uid://3wierofwxkw1" path="res://game/decoration/wall/corridor.tscn" id="26_udvrq"]
@@ -235,6 +237,10 @@ transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.1736
 [node name="UnfinishedRobots2" parent="NavigationRegion3D/floor_ceiling/room3" unique_id=696670877 instance=ExtResource("14_kre1g")]
 transform = Transform3D(-0.93969274, 0, -0.3420202, 0, 1, 0, 0.3420202, 0, -0.93969274, -40.35, 1.5, -32.75)
 
+[node name="weapons_rack" parent="NavigationRegion3D/floor_ceiling/room3" unique_id=1743609107 instance=ExtResource("15_fjgsq")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -37.5, 0.5, -32.6)
+freeze = true
+
 [node name="room4" type="Node3D" parent="NavigationRegion3D/floor_ceiling" unique_id=702129345]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, 27)
 
@@ -289,7 +295,7 @@ freeze = true
 skin = 3
 
 [node name="Barrel3" parent="NavigationRegion3D/floor_ceiling/room4" unique_id=207728169 instance=ExtResource("9_qn6o2")]
-transform = Transform3D(-0.9015534, 0, -0.4326681, 0, 1, 0, 0.4326681, 0, -0.9015534, -31.2, 1, -21.5)
+transform = Transform3D(-0.8254782, 0, 0.5644341, 0, 1, 0, -0.5644341, 0, -0.8254782, -29.75, 1, -18.5)
 freeze = true
 skin = 5
 
@@ -308,6 +314,10 @@ freeze = true
 
 [node name="HpBoost3" parent="NavigationRegion3D/floor_ceiling/room4" unique_id=622572424 instance=ExtResource("16_otutm")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -31, 0.49999997, -16.25)
+freeze = true
+
+[node name="specimen" parent="NavigationRegion3D/floor_ceiling/room4" unique_id=860077345 instance=ExtResource("20_3njp7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.5, 0.49999997, -21.75)
 freeze = true
 
 [node name="room5" type="Node3D" parent="NavigationRegion3D/floor_ceiling" unique_id=1494883876]

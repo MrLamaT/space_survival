@@ -19,7 +19,7 @@ func handle_interaction(object_name: String):
 		"door2":
 			doorStat(1)
 
-var usage = 1
+var usage = 1 # Множитель расхода энергии. Базовое значение 1, камеры и каждое закрытое боковое поле добавляют по 1.
 var energy = 100.0
 
 func doorStat(num):
@@ -125,7 +125,7 @@ const ROUTES = {
 	7: [8],         # правй проход -> правая дверь
 	8: [],          # правая дверь
 	9: [5, 7],      # туалет -> правый проход, левый проход
-}
+} # Список комнат, в которые противник может перейти из каждой позиции. Пустой список обозначает конец маршрута.
 
 func move_destroyercik(num):
 	$Panel/ErrorCam.visible = true
@@ -137,6 +137,7 @@ func move_destroyercik(num):
 		return
 	get_node("NavigationRegion3D/destroyercik" + str(num)).visible = true
 
+# Уменьшает задержку атаки у двери. По её истечении запускает атаку или возвращает противника на маршрут.
 func isLoss(num):
 	attackDelay -= 1
 	if attackDelay <= 0:
