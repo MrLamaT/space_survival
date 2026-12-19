@@ -27,6 +27,7 @@ func _ready() -> void:
 	general_panel.get_node("Speedometer/CheckBox").button_pressed = Global.game_settings["gui_settings"]["Speed"]
 	general_panel.get_node("Coords/CheckBox").button_pressed = Global.game_settings["gui_settings"]["Coords"]
 	general_panel.get_node("FPS/CheckBox").button_pressed = Global.game_settings["gui_settings"]["FPS"]
+	general_panel.get_node("InvertAxis/CheckBox").button_pressed = Global.game_settings["gui_settings"]["invert"]
 	general_panel.get_node("CrosshairType/OptionButton").selected = Global.game_settings["gui_settings"]["crosshair"] - 1
 	if Global.game_settings["gui_settings"]["ch_scale"] == 2.5:
 		general_panel.get_node("CrosshairSize/OptionButton").selected = 0
@@ -211,3 +212,7 @@ func _apply_hud_settings() -> void:
 	if player:
 		player.update_gui_visibility()
 	Global.save(0)
+
+func _on_InvertAxis_pressed() -> void:
+	Global.game_settings["gui_settings"]["invert"] = general_panel.get_node("InvertAxis/CheckBox").button_pressed
+	Global.save()

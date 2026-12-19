@@ -314,8 +314,9 @@ func _input(event: InputEvent):
 						enemy.take_damage(999999)
 	if Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED and not Global.IsDying:
 		if event is InputEventMouseMotion:
-			head.rotate_y(-event.relative.x * sens)
-			var vertical_rotation = -event.relative.y * sens
+			var invert_multiplier: float = -1.0 if Global.game_settings["gui_settings"]["invert"] else 1.0
+			head.rotate_y(-event.relative.x * sens * invert_multiplier)
+			var vertical_rotation = -event.relative.y * sens * invert_multiplier
 			var new_camera_rotation = cam.rotation.x + vertical_rotation
 			if new_camera_rotation < deg_to_rad(-89) or new_camera_rotation > deg_to_rad(89):
 				vertical_rotation = 0

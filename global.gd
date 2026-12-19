@@ -41,6 +41,7 @@ var game_settings: Dictionary = {
 	"gui_settings": {
 		"Coords": false,
 		"FPS": false,
+		"invert": false,
 		"Speed": false,
 		"Language": "en",
 		"crosshair": 1,

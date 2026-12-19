@@ -13,6 +13,7 @@ func _on_label_button_pressed(id: String) -> void:
 			$Panel/bonus.visible = false
 			$Panel/sim.visible = false
 			$Panel/RoP.visible = false
+			$Panel/MTR.visible = false
 
 func teleport(res):
 	SceneManager.load_scene_with_loading(res)

@@ -136,42 +136,6 @@ material = SubResource("StandardMaterial3D_26icm")
 left_to_right = 1.0
 size = Vector3(1.75, 1, 1.75)
 
-[sub_resource type="Animation" id="Animation_s2guc"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("attack:position:y")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [-1.0]
-}
-
-[sub_resource type="Animation" id="Animation_vvaxq"]
-resource_name = "start"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("attack:position:y")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [-1.0, 0.0]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_s2guc"]
-_data = {
-&"RESET": SubResource("Animation_s2guc"),
-&"start": SubResource("Animation_vvaxq")
-}
-
 [node name="Suppression" type="StaticBody3D" unique_id=88630 groups=["wave_controllers"]]
 collision_layer = 4
 collision_mask = 3
@@ -205,7 +169,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 0.25, 2.3)
 [node name="attack" type="Area3D" parent="." unique_id=102826565]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 collision_layer = 0
-collision_mask = 17
+collision_mask = 16
 
 [node name="Sprite3D" type="Sprite3D" parent="attack" unique_id=660713634]
 transform = Transform3D(-1.09278474e-07, 12.5, 0, -2.5, -5.4639236e-07, 0, 0, 0, 10, 0, 0.5, 4)
@@ -362,9 +326,6 @@ skeleton = NodePath("../../../..")
 transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 0.99999994, -0.8000002, 1.35, 0)
 interaction_name = "start"
 handler_node = NodePath("../..")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2137755130]
-libraries/ = SubResource("AnimationLibrary_s2guc")
 
 [connection signal="body_entered" from="attack" to="." method="_on_attack_body_entered"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
